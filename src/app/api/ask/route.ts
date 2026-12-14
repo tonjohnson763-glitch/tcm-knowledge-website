@@ -37,10 +37,12 @@ export async function POST(req: NextRequest) {
   let question = "";
   let history: { role: string; content: string }[] = [];
   let smartSearch = false;
+  let deepThink = false;
   try {
     const body = await req.json();
     question = String(body?.question || "").trim().slice(0, 500);
     smartSearch = body?.smartSearch === true;
+    deepThink = body?.deepThink === true;
     if (Array.isArray(body?.history)) {
       history = body.history.slice(-8)
         .filter((m: { role?: string; content?: string }) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
@@ -87,7 +89,7 @@ export async function POST(req: NextRequest) {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
-        model: process.env.DEEPSEEK_MODEL || "deepseek-flash",
+        model: deepThink ? "deepseek-v4-pro" : (process.env.DEEPSEEK_MODEL || "deepseek-flash"),
         messages: [
           { role: "system", content: SYSTEM_PROMPT + contextBlock + webBlock },
           ...history,

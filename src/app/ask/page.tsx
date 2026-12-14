@@ -1,8 +1,17 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { disclaimerEn } from "@/lib/content";
 
 type Msg = { role: "user" | "assistant"; text: string };
+type WebSource = { name: string; source: string; url: string; year?: string };
+
+const SUGGESTIONS = [
+  { zh: "黄芪有什么作用？", en: "What is astragalus (huang qi) used for?" },
+  { zh: "中医说的「气」是什么？", en: "What is Qi in Traditional Chinese Medicine?" },
+  { zh: "合谷穴在哪里？", en: "Where is the Hegu (LI4) acupoint?" },
+  { zh: "《本草纲目》里怎么说人参？", en: "What does Bencao Gangmu say about ginseng?" },
+];
 
 export default function AskPage() {
   const [input, setInput] = useState("");
@@ -12,22 +21,36 @@ export default function AskPage() {
   });
   const [busy, setBusy] = useState(false);
   const [smartSearch, setSmartSearch] = useState(true);
-  const [webSources, setWebSources] = useState<{ name: string; source: string; url: string; year?: string }[]>([]);
+  const [deepThink, setDeepThink] = useState(false);
+  const [webSources, setWebSources] = useState<WebSource[]>([]);
   const [note, setNote] = useState("");
+  const [drawer, setDrawer] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
   // Conversation history is kept in this browser (localStorage): simple,
-  // no account needed. Clear it any time with the button below.
+  // no account needed. Clear it any time with the new-chat button.
   useEffect(() => {
     try { localStorage.setItem("herbmind-history", JSON.stringify(msgs.slice(-40))); } catch {}
   }, [msgs]);
 
-  async function send() {
-    const q = input.trim();
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [msgs, busy, note, webSources]);
+
+  function newChat() {
+    setMsgs([]); setNote(""); setWebSources([]); setInput(""); setDrawer(false);
+    inputRef.current?.focus();
+  }
+
+  async function send(text?: string) {
+    const q = (text ?? input).trim();
     if (!q || busy) return;
     setBusy(true); setNote("");
     setMsgs((m) => [...m, { role: "user", text: q }]);
     setInput("");
     try {
-      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, smartSearch, history: msgs.slice(-8).map((m) => ({ role: m.role, content: m.text })) }) });
+      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, smartSearch, deepThink, history: msgs.slice(-8).map((m) => ({ role: m.role, content: m.text })) }) });
       const data = await res.json();
       setWebSources(Array.isArray(data.webSources) ? data.webSources : []);
       if (data.demo) setNote(data.message);
@@ -39,40 +62,136 @@ export default function AskPage() {
     } finally { setBusy(false); }
   }
 
+  const capsule = (on: boolean) =>
+    on
+      ? "flex items-center gap-1 rounded-full border border-[#4d6bfe]/60 bg-[#4d6bfe]/15 px-3 py-1.5 text-[13px] font-medium text-[#8fb0ff] whitespace-nowrap"
+      : "flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[13px] text-white/70 whitespace-nowrap";
+
   return (
-    <div>
-      <h1 className="text-2xl font-bold">Chat with HerbMind <span className="text-base font-normal text-[#8a7a52]">中医药问答</span></h1>
-      <p className="mt-2 text-sm text-[#5a6650]">Your personal TCM agent. Ask in English or Chinese — answers follow your language, cite knowledge-base sources, and remember this conversation (stored only in your browser). Educational information only; guests get a limited number of free questions per day.</p>
-      <div className="mt-4 space-y-3">
-        {msgs.map((m, i) => (
-          <div key={i} className={m.role === "user" ? "ml-auto max-w-[85%] rounded-2xl bg-[#2e4228] px-4 py-3 text-sm text-[#f7f3ea]" : "mr-auto max-w-[92%] whitespace-pre-wrap rounded-2xl border border-[#d8cfb8] bg-white/80 px-4 py-3 text-sm leading-relaxed"}>
-            {m.text}
-          </div>
-        ))}
-      </div>
-      {note && <p className="mt-3 rounded-lg bg-[#efe8d8] px-3 py-2 text-sm text-[#7a4a2b]">{note}</p>}
-      {webSources.length > 0 && (
-        <div className="mt-3 rounded-lg border border-[#d8cfb8] bg-white/70 px-3 py-2 text-xs">
-          <p className="font-semibold text-[#5a6650]">Live literature sources</p>
-          <ul className="mt-1 space-y-1">
-            {webSources.map((w, i) => (
-              <li key={i}>[W{i + 1}] <a className="text-[#b5533c] underline" href={w.url} target="_blank" rel="noreferrer">{w.name}</a> <span className="text-[#8a7a52]">{w.source}{w.year ? ` · ${w.year}` : ""}</span></li>
-            ))}
-          </ul>
+    <div className="fixed inset-0 z-50 flex flex-col bg-black font-sans text-white">
+      {/* Top bar */}
+      <header className="flex items-center justify-between px-4 py-3">
+        <button onClick={() => setDrawer(true)} aria-label="Menu 菜单" className="rounded-full p-2 text-white/85 hover:bg-white/10">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <div className="text-[15px] font-medium text-white/90">HerbMind <span className="text-white/50">中医药问答</span></div>
+        <button onClick={newChat} aria-label="New chat 新对话" className="rounded-full p-2 text-white/85 hover:bg-white/10">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+        </button>
+      </header>
+
+      {/* Drawer */}
+      {drawer && (
+        <div className="fixed inset-0 z-[60]">
+          <div className="absolute inset-0 bg-black/60" onClick={() => setDrawer(false)} />
+          <aside className="absolute left-0 top-0 flex h-full w-72 max-w-[85vw] flex-col bg-[#171717] p-4">
+            <div className="text-lg font-bold">HerbMind</div>
+            <p className="mt-1 text-xs text-white/50">中医药个人 Agent · 3,010 条知识库</p>
+            <button onClick={newChat} className="mt-5 rounded-full bg-[#4d6bfe] px-4 py-2.5 text-sm font-semibold text-white">＋ 新对话 New chat</button>
+            <nav className="mt-6 space-y-1 text-sm">
+              <Link href="/" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">🏠 首页 Home</Link>
+              <Link href="/skills" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">🌿 中药技能 Skills</Link>
+            </nav>
+            {msgs.length > 0 && (
+              <div className="mt-6 min-h-0 flex-1 overflow-y-auto">
+                <p className="px-3 text-xs text-white/40">历史对话 History</p>
+                <p className="mt-2 truncate rounded-lg bg-white/5 px-3 py-2.5 text-sm text-white/80">{msgs.find((m) => m.role === "user")?.text}</p>
+                <button onClick={newChat} className="mt-3 px-3 text-xs font-semibold text-[#ff8a75] underline">清除历史 Clear history</button>
+              </div>
+            )}
+            <p className="mt-auto pt-4 text-[11px] leading-relaxed text-white/40">{disclaimerEn}</p>
+          </aside>
         </div>
       )}
-      <button onClick={() => setSmartSearch((v) => !v)} aria-pressed={smartSearch}
-        className={smartSearch ? "mt-4 rounded-full bg-[#2e4228] px-3 py-1 text-xs font-semibold text-[#f7f3ea]" : "mt-4 rounded-full border border-[#c9bc97] bg-white px-3 py-1 text-xs font-semibold text-[#5a6650]"}>
-        🌐 Smart search {smartSearch ? "on" : "off"} · 联网检索
-      </button>
-      <div className="mt-2 flex gap-2">
-        <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") send(); }}
-          placeholder="e.g. What is Qi in Traditional Chinese Medicine?" maxLength={500}
-          className="flex-1 rounded-full border border-[#c9bc97] bg-white px-4 py-2 text-sm outline-none focus:border-[#b5533c]" />
-        <button onClick={send} disabled={busy} className="rounded-full bg-[#b5533c] px-5 py-2 text-sm font-semibold text-white disabled:opacity-50">{busy ? "Thinking…" : "Ask"}</button>
+
+      {/* Messages / welcome */}
+      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-4">
+        <div className="mx-auto w-full max-w-3xl pb-4">
+          {msgs.length === 0 ? (
+            <div className="flex flex-col items-center pt-[16vh] text-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#4d6bfe]/15 text-3xl">🌿</div>
+              <h1 className="mt-5 text-[26px] font-semibold">嗨！今天想聊些什么？</h1>
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-white/50">
+                Ask in English or Chinese — answers cite the knowledge base and live literature. 教育科普，不替代医疗建议。
+              </p>
+              <div className="mt-8 grid w-full max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {SUGGESTIONS.map((s) => (
+                  <button key={s.zh} onClick={() => send(s.zh)} disabled={busy}
+                    className="rounded-2xl border border-white/10 bg-[#1c1c1e] px-4 py-3.5 text-left hover:border-white/25 disabled:opacity-50">
+                    <span className="block text-sm text-white/90">{s.zh}</span>
+                    <span className="mt-0.5 block text-xs text-white/40">{s.en}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-5 pt-2">
+              {msgs.map((m, i) => (
+                m.role === "user" ? (
+                  <div key={i} className="flex justify-end">
+                    <div className="max-w-[85%] whitespace-pre-wrap rounded-3xl bg-[#2c2c2e] px-4 py-3 text-[15px] leading-relaxed sm:max-w-[75%]">{m.text}</div>
+                  </div>
+                ) : (
+                  <div key={i} className="flex gap-3">
+                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4d6bfe]/15 text-base">🌿</div>
+                    <div className="min-w-0 whitespace-pre-wrap pt-1 text-[15px] leading-relaxed text-white/90">{m.text}</div>
+                  </div>
+                )
+              ))}
+              {busy && (
+                <div className="flex gap-3">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4d6bfe]/15 text-base">🌿</div>
+                  <p className="pt-1.5 text-sm text-white/50">{deepThink ? "深度思考中…" : "思考中…"} Thinking…</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {note && <p className="mx-auto mt-4 max-w-xl rounded-2xl border border-[#b5533c]/40 bg-[#b5533c]/10 px-4 py-3 text-sm leading-relaxed text-[#ffb59f]">{note}</p>}
+          {webSources.length > 0 && (
+            <div className="mt-4 rounded-2xl border border-white/10 bg-[#1c1c1e] px-4 py-3 text-xs">
+              <p className="font-semibold text-white/60">联网来源 Live sources</p>
+              <ul className="mt-1.5 space-y-1.5">
+                {webSources.map((w, i) => (
+                  <li key={i} className="leading-relaxed">[W{i + 1}] <a className="text-[#8fb0ff] underline" href={w.url} target="_blank" rel="noreferrer">{w.name}</a> <span className="text-white/40">{w.source}{w.year ? ` · ${w.year}` : ""}</span></li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
-      {msgs.length > 0 && <button onClick={() => setMsgs([])} className="mt-3 text-xs font-semibold text-[#b5533c] underline">Clear conversation history</button>}
-      <p className="mt-4 text-xs leading-relaxed text-[#5a6650]">{disclaimerEn}</p>
+
+      {/* Composer */}
+      <div className="px-3 pb-3 pt-1 sm:px-4">
+        <div className="mx-auto w-full max-w-3xl">
+          <div className="rounded-[28px] border border-white/10 bg-[#1c1c1e] px-4 pb-3 pt-3.5 shadow-lg">
+            <textarea
+              ref={inputRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
+              placeholder="发消息给 HerbMind… Ask anything about TCM"
+              maxLength={500}
+              rows={2}
+              className="max-h-36 w-full resize-none bg-transparent text-[15px] leading-relaxed text-white outline-none placeholder:text-white/35"
+            />
+            <div className="mt-1.5 flex items-center gap-2">
+              <button onClick={() => setDeepThink((v) => !v)} aria-pressed={deepThink} className={capsule(deepThink)}>
+                ⚛ 深度思考
+              </button>
+              <button onClick={() => setSmartSearch((v) => !v)} aria-pressed={smartSearch} className={capsule(smartSearch)}>
+                🌐 智能搜索
+              </button>
+              <div className="flex-1" />
+              <button onClick={() => send()} disabled={busy || !input.trim()} aria-label="Send 发送"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4d6bfe] text-white disabled:bg-white/15 disabled:text-white/40">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+              </button>
+            </div>
+          </div>
+          <p className="mt-2 text-center text-[11px] text-white/35">内容由 AI 生成，仅供教育科普，不替代医疗建议 · Educational only, not medical advice</p>
+        </div>
+      </div>
     </div>
   );
 }
