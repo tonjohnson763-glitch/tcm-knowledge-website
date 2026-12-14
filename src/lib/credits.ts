@@ -18,14 +18,16 @@ export const PLANS = [
   { id: "free", priceUsd: 0, period: "forever", credits: 0, dailyFree: FREE_DAILY_QUESTIONS },
 ] as const;
 
-// Single full answer, paid per use (example pricing).
-export const SINGLE_ANSWER = { credits: CREDIT_COST_STANDARD, priceUsd: 0.99 } as const;
+// Single full answer, paid per use: $3.99 per answer (set by Jordan,
+// 2026-12-14). 1 credit = 1 standard full answer, so credit packs are
+// bulk-discounted from the $3.99 single price.
+export const SINGLE_ANSWER = { credits: CREDIT_COST_STANDARD, priceUsd: 3.99 } as const;
 
 export const CREDIT_PACKS = [
-  { id: "mini", credits: 10, priceUsd: 1.99 },
-  { id: "starter", credits: 100, priceUsd: 4.99 },
-  { id: "value", credits: 300, priceUsd: 11.99 },
-  { id: "large", credits: 1000, priceUsd: 29.99 },
+  { id: "mini", credits: 5, priceUsd: 16.99 },
+  { id: "starter", credits: 10, priceUsd: 29.99 },
+  { id: "value", credits: 30, priceUsd: 74.99 },
+  { id: "large", credits: 100, priceUsd: 199.99 },
 ] as const;
 
 type D1Result = { meta?: { changes?: number }; results?: Record<string, unknown>[] };

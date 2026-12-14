@@ -85,7 +85,7 @@ export default function PricingPage() {
         </div>
 
         <div className={`${card} border-[#b5533c]/50`}>
-          <h2 className="text-lg font-bold text-[#22301f]">{zh ? "单次完整答案" : "Single full answer"} <span className="text-xs font-semibold text-[#b5533c]">{zh ? "按次付费 · 示例定价" : "pay per use · example pricing"}</span></h2>
+          <h2 className="text-lg font-bold text-[#22301f]">{zh ? "单次完整答案" : "Single full answer"} <span className="text-xs font-semibold text-[#b5533c]">{zh ? "按次付费" : "pay per use"}</span></h2>
           <p className="mt-1 text-3xl font-bold text-[#22301f]">${SINGLE_ANSWER.priceUsd}<span className="text-sm font-normal text-[#5a6650]">{zh ? " /次" : " /answer"}</span></p>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#5a6650]">
             <li>{zh ? `解锁 1 次完整详细科普答案（${SINGLE_ANSWER.credits} 积分）` : `Unlocks 1 full detailed educational answer (${SINGLE_ANSWER.credits} credit)`}</li>
@@ -101,7 +101,7 @@ export default function PricingPage() {
         {CREDIT_PACKS.map((p) => (
           <div key={p.id} className={card}>
             <p className="text-2xl font-bold text-[#22301f]">{p.credits} {zh ? "积分" : "credits"}</p>
-            <p className="mt-1 text-sm text-[#5a6650]">${p.priceUsd} · ${(p.priceUsd / p.credits).toFixed(3)}/{zh ? "积分" : "credit"}</p>
+            <p className="mt-1 text-sm text-[#5a6650]">${p.priceUsd} · ${(p.priceUsd / p.credits).toFixed(2)}/{zh ? "积分" : "credit"}</p>
             <button disabled className={soonBtn}>{zh ? "支付即将开通" : "Coming soon"}</button>
           </div>
         ))}
@@ -128,8 +128,8 @@ export default function PricingPage() {
 
       <p className="mt-6 text-xs leading-relaxed text-[#5a6650]">
         {zh
-          ? "说明：按次付费只购买完整科普答案/积分，不承诺诊断、治疗或疗效；无月卡、无订阅、无自动续费。HerbMind 仅供教育科普，不替代医疗建议。示例定价可能调整，正式收费前会提前通知。演示模式下不扣积分。"
-          : "Note: pay-per-use buys full educational answers/credits only — no diagnosis, treatment or efficacy is promised, and there is no monthly plan, subscription or auto-renewal. HerbMind is educational only and not medical advice. Example pricing may change; you will be notified before any charging begins. Credits are not deducted in demo mode."}
+          ? "说明：单次完整答案 $3.99/次，积分包为批量折扣价；按次付费只购买完整科普答案/积分，不承诺诊断、治疗或疗效；无月卡、无订阅、无自动续费。HerbMind 仅供教育科普，不替代医疗建议。定价可能调整，正式收费前会提前通知。演示模式下不扣积分。"
+          : "Note: a single full answer is $3.99; credit packs are bulk-discounted. Pay-per-use buys full educational answers/credits only — no diagnosis, treatment or efficacy is promised, and there is no monthly plan, subscription or auto-renewal. HerbMind is educational only and not medical advice. Pricing may change; you will be notified before any charging begins. Credits are not deducted in demo mode."}
       </p>
     </div>
   );

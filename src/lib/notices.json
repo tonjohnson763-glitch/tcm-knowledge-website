@@ -2,6 +2,14 @@
   "note": "Homepage update notices. Patrol/maintenance: prepend new items {id, date, titleEn, titleZh, bodyEn, bodyZh}, keep latest ~6. Dismissal is stored per latest id in the visitor browser.",
   "notices": [
     {
+      "id": "2026-12-14-single-price-399",
+      "date": "2026-12-14",
+      "titleEn": "Single full answer: $3.99",
+      "titleZh": "单次完整答案定价 $3.99/次",
+      "bodyEn": "Pay-per-use pricing is set: one full answer costs $3.99, with bulk-discounted credit packs. No monthly plan or subscription; payments coming soon.",
+      "bodyZh": "按次付费定价确定：单次完整答案 $3.99/次，积分包为批量折扣价。无月卡无订阅，支付即将开通。"
+    },
+    {
       "id": "2026-12-14-free-preview",
       "date": "2026-12-14",
       "titleEn": "Free plan: 1 preview answer a day",
@@ -14,8 +22,8 @@
       "date": "2026-12-14",
       "titleEn": "Pricing & credits page added",
       "titleZh": "新增定价与积分页",
-      "bodyEn": "Pay-per-use pricing: single full answer and credit packs at example USD prices, payments coming soon. No monthly plan or subscription. Redemption codes already work.",
-      "bodyZh": "按次付费定价：单次完整答案与积分包为美元示例定价，支付即将开通，无月卡无订阅。兑换码已可用。"
+      "bodyEn": "Pay-per-use pricing: single full answer $3.99 and bulk-discounted credit packs, payments coming soon. No monthly plan or subscription. Redemption codes already work.",
+      "bodyZh": "按次付费定价：单次完整答案 $3.99/次，积分包批量折扣，支付即将开通，无月卡无订阅。兑换码已可用。"
     },
     {
       "id": "2026-12-08-tcm-collaboration",
