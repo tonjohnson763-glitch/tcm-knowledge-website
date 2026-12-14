@@ -1,0 +1,42 @@
+name: Daily herb-skill knowledge check
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check upstream knowledge sources
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/update-knowledge.mjs | tee /tmp/check.log
+          grep -q "CHANGED=1" /tmp/check.log && echo "changed=1" >> "$GITHUB_OUTPUT" || echo "changed=0" >> "$GITHUB_OUTPUT"
+      - name: Daily extraction into cloud D1 (pending review)
+        if: env.EXTRACT_SECRET != ''
+        env:
+          EXTRACT_SECRET: ${{ secrets.EXTRACT_SECRET }}
+        run: |
+          curl -s -X POST https://tcm-knowledge-website.tonjohnson763.workers.dev/api/extract -H "x-extract-secret: $EXTRACT_SECRET" || echo "extract call failed"
+      - name: Open pending-review pull request
+        if: steps.check.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="knowledge-update/$(date -u +%Y-%m-%d)"
+          git config user.name "herbmind-bot"
+          git config user.email "herbmind-bot@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add src/lib/pending-updates.json docs/pending-updates.md data/knowledge-state.json
+          git commit -m "chore: pending herb-skill knowledge update (daily check)"
+          git push origin "$branch"
+          gh pr create --title "Pending herb-skill knowledge update" --body "Automated daily check. Review docs/pending-updates.md before merging." --base main --head "$branch" || echo "PR already exists or could not be created"
