@@ -19,6 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="text-lg font-bold tracking-wide">HerbMind <span className="text-sm font-normal opacity-80">中医药知识</span></Link>
             <nav className="flex gap-4 text-sm">
               <Link href="/" className="hover:underline">Home</Link>
+              <Link href="/skills" className="hover:underline">Skills</Link>
               <Link href="/ask" className="rounded-full bg-[#b5533c] px-3 py-1 font-semibold hover:opacity-90">Chat</Link>
             </nav>
           </div>

@@ -41,3 +41,13 @@ Add custom domain. Point the registrar nameservers to Cloudflare if the domain i
 Guests: 5 AI questions per IP per day, counted in Worker isolate memory (soft limit —
 resets on isolate recycle, not shared across regions). Move counters to D1/KV for strict
 enforcement before charging users.
+
+## Smart search & daily herb-skill updates
+- Chat smart-search toggle queries Europe PMC / PubMed live (fixed hosts, cited as [W1]...)
+  and adds a 百度百科 external reference link. Baidu has no free public database API and
+  Baike content is copyrighted: it is never scraped or bulk-copied. A real Baidu
+  千帆/文心 search integration needs `BAIDU_SEARCH_API_KEY` (optional, not yet provided).
+- `scripts/update-knowledge.mjs` checks the three license-verified upstream datasets;
+  `.github/workflows/update-knowledge.yml` runs it **daily** and opens a pending-review PR
+  when upstream changes. Live knowledge never updates without human review/merge.
+- Skill status page: `/skills` (version, entries, pending-review count, sources).

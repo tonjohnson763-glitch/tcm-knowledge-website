@@ -11,6 +11,8 @@ export default function AskPage() {
     try { return JSON.parse(localStorage.getItem("herbmind-history") || "[]"); } catch { return []; }
   });
   const [busy, setBusy] = useState(false);
+  const [smartSearch, setSmartSearch] = useState(true);
+  const [webSources, setWebSources] = useState<{ name: string; source: string; url: string; year?: string }[]>([]);
   const [note, setNote] = useState("");
   // Conversation history is kept in this browser (localStorage): simple,
   // no account needed. Clear it any time with the button below.
@@ -25,8 +27,9 @@ export default function AskPage() {
     setMsgs((m) => [...m, { role: "user", text: q }]);
     setInput("");
     try {
-      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, history: msgs.slice(-8).map((m) => ({ role: m.role, content: m.text })) }) });
+      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, smartSearch, history: msgs.slice(-8).map((m) => ({ role: m.role, content: m.text })) }) });
       const data = await res.json();
+      setWebSources(Array.isArray(data.webSources) ? data.webSources : []);
       if (data.demo) setNote(data.message);
       else if (data.answer) setMsgs((m) => [...m, { role: "assistant", text: data.answer }]);
       else setNote(data.error || "Something went wrong. Please try again.");
@@ -48,7 +51,21 @@ export default function AskPage() {
         ))}
       </div>
       {note && <p className="mt-3 rounded-lg bg-[#efe8d8] px-3 py-2 text-sm text-[#7a4a2b]">{note}</p>}
-      <div className="mt-4 flex gap-2">
+      {webSources.length > 0 && (
+        <div className="mt-3 rounded-lg border border-[#d8cfb8] bg-white/70 px-3 py-2 text-xs">
+          <p className="font-semibold text-[#5a6650]">Live literature sources</p>
+          <ul className="mt-1 space-y-1">
+            {webSources.map((w, i) => (
+              <li key={i}>[W{i + 1}] <a className="text-[#b5533c] underline" href={w.url} target="_blank" rel="noreferrer">{w.name}</a> <span className="text-[#8a7a52]">{w.source}{w.year ? ` · ${w.year}` : ""}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <button onClick={() => setSmartSearch((v) => !v)} aria-pressed={smartSearch}
+        className={smartSearch ? "mt-4 rounded-full bg-[#2e4228] px-3 py-1 text-xs font-semibold text-[#f7f3ea]" : "mt-4 rounded-full border border-[#c9bc97] bg-white px-3 py-1 text-xs font-semibold text-[#5a6650]"}>
+        🌐 Smart search {smartSearch ? "on" : "off"} · 联网检索
+      </button>
+      <div className="mt-2 flex gap-2">
         <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") send(); }}
           placeholder="e.g. What is Qi in Traditional Chinese Medicine?" maxLength={500}
           className="flex-1 rounded-full border border-[#c9bc97] bg-white px-4 py-2 text-sm outline-none focus:border-[#b5533c]" />

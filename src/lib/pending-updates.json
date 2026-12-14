@@ -1,0 +1,6 @@
+{
+  "checkedAt": "2026-12-14T07:53:43.827Z",
+  "pendingCount": 0,
+  "items": [],
+  "note": "Pending human review. Nothing here is live. Review docs/pending-updates.md, then merge approved entries into src/lib/knowledge.json manually."
+}

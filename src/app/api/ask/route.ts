@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { retrieve, formatContext } from "@/lib/retrieval";
+import { webSearch, formatWebContext, baiduReference } from "@/lib/web-search";
 
 export const dynamic = "force-dynamic";
 
@@ -35,9 +36,11 @@ Rules:
 export async function POST(req: NextRequest) {
   let question = "";
   let history: { role: string; content: string }[] = [];
+  let smartSearch = false;
   try {
     const body = await req.json();
     question = String(body?.question || "").trim().slice(0, 500);
+    smartSearch = body?.smartSearch === true;
     if (Array.isArray(body?.history)) {
       history = body.history.slice(-8)
         .filter((m: { role?: string; content?: string }) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
@@ -54,17 +57,27 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Daily free question limit reached. Please come back tomorrow.", remaining: 0 }, { status: 429 });
   }
 
+  const webHits = smartSearch ? await webSearch(question) : [];
+  const baiduRef = smartSearch ? baiduReference(question) : null;
+  const webSources = [...webHits, ...(baiduRef ? [baiduRef] : [])].map((h) => ({ name: h.title, source: h.source, url: h.url, year: h.year }));
+
   const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!apiKey) {
     return NextResponse.json({
       demo: true,
-      message: "Demo mode: the Agent engine is not connected yet (DEEPSEEK_API_KEY not configured). Knowledge-base retrieval is active; browse the category articles meanwhile.",
+      message: smartSearch
+        ? "Demo mode: the Agent engine is not connected yet (DEEPSEEK_API_KEY not configured). Live literature search ran — see sources below; knowledge-base retrieval is also active."
+        : "Demo mode: the Agent engine is not connected yet (DEEPSEEK_API_KEY not configured). Knowledge-base retrieval is active; browse the category articles meanwhile.",
       remaining,
       sources: retrieve(question).map((h) => ({ name: h.nameEn || h.nameZh, source: h.source })),
+      webSources,
     });
   }
 
   const hits = retrieve(question);
+  const webBlock = webHits.length
+    ? `\n\nLive literature search results (Europe PMC / PubMed; cite them as [W1], [W2]... with the link; distinguish study evidence from traditional theory and note study limits):\n${formatWebContext(webHits)}`
+    : smartSearch ? "\n\nLive literature search found no directly relevant papers; say so briefly." : "";
   const contextBlock = hits.length
     ? `\n\nKnowledge base excerpts retrieved for this question (cite them as [1], [2]... and name the source; if they do not answer the question, say so and answer from general educational knowledge):\n${formatContext(hits)}`
     : "\n\nNo knowledge base entries matched this question; answer from general educational knowledge and say the knowledge base had no direct match.";
@@ -75,7 +88,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         model: process.env.DEEPSEEK_MODEL || "deepseek-flash",
         messages: [
-          { role: "system", content: SYSTEM_PROMPT + contextBlock },
+          { role: "system", content: SYSTEM_PROMPT + contextBlock + webBlock },
           ...history,
           { role: "user", content: question },
         ],
@@ -93,7 +106,7 @@ export async function POST(req: NextRequest) {
     const data = await res.json();
     const answer = data?.choices?.[0]?.message?.content?.trim();
     if (!answer) return NextResponse.json({ error: "Empty AI response. Please try again.", remaining }, { status: 502 });
-    return NextResponse.json({ answer, remaining, sources: hits.map((h) => ({ name: h.nameEn || h.nameZh, source: h.source })) });
+    return NextResponse.json({ answer, remaining, sources: hits.map((h) => ({ name: h.nameEn || h.nameZh, source: h.source })), webSources });
   } catch {
     return NextResponse.json({ error: "Network error reaching the AI service.", remaining }, { status: 502 });
   }
