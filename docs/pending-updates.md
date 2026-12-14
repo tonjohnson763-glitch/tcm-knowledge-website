@@ -1,6 +1,6 @@
 # Pending knowledge updates (auto-generated, daily check)
 
-Checked: 2026-12-14T07:53:43.827Z
+Checked: 2026-12-14T10:07:59.454Z
 
 No upstream changes since last check.
 

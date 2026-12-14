@@ -37,7 +37,7 @@ export default async function SkillsPage() {
       <ul className="mt-2 space-y-2 text-sm">
         {s.sources.map((src) => (
           <li key={src.repo} className="rounded-xl border border-[#d8cfb8] bg-white/70 px-3 py-2">
-            <a className="font-semibold text-[#b5533c] underline" href={`https://github.com/${src.repo}`} target="_blank" rel="noreferrer">{src.repo}</a>
+            <a className="font-semibold text-[#b5533c] underline" href={src.url || `https://github.com/${src.repo}`} target="_blank" rel="noreferrer">{src.repo}</a>
             <span className="text-[#5a6650]"> · {src.license} · {src.entries} entries — {src.what}</span>
           </li>
         ))}

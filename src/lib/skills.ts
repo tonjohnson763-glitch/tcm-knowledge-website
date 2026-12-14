@@ -7,7 +7,7 @@ import pending from "./pending-updates.json";
 export const herbSkill = {
   id: "tcm-herb-knowledge",
   name: "TCM Herb Knowledge 中药知识技能",
-  version: "1.0.0",
+  version: "1.1.0",
   entries: (kb as { entries: unknown[] }).entries.length,
   generated: (kb as { generated?: string }).generated || "unknown",
   updateFrequency: "daily",
@@ -17,6 +17,7 @@ export const herbSkill = {
     { repo: "ZhenruiWeng/tcm-herb-toxicity-dataset", license: "Apache-2.0", entries: 229, what: "Herbs: names, properties, meridians, traditional function, toxicity label (no dosages)" },
     { repo: "Elwyn921/Acu361", license: "CC-BY-SA-4.0", entries: 361, what: "WHO standard acupoints: code, pinyin, Chinese name, meridian" },
     { repo: "lm203688/tcm-mkg", license: "MIT", entries: 365, what: "《神农本草经》 classical herb entries (public-domain text, historical record)" },
+    { repo: "zh.wikisource.org", url: "https://zh.wikisource.org", license: "Public domain texts, Wikisource CC BY-SA transcription", entries: 2055, what: "Classical texts: 《黄帝内经》88, 《难经》81, 《食疗本草》229, 《伤寒论》21, 《金匮要略》25, 《针灸甲乙经》34, 《本草纲目》1,577 (historical record, dosages stripped)" },
   ],
   webSources: [
     { name: "Europe PMC", url: "https://europepmc.org", what: "Live biomedical literature search (smart search)" },

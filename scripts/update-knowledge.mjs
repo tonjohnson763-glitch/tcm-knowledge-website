@@ -2,7 +2,8 @@
 // Daily auto-learning check for the TCM herb skill.
 //
 // What it does:
-// - Checks the three license-verified upstream GitHub datasets for new
+// - Checks the license-verified upstream GitHub datasets and the
+//   Wikisource classical-text pages for new
 //   commits since the last recorded state (data/knowledge-state.json).
 // - Writes a pending-review package: src/lib/pending-updates.json +
 //   docs/pending-updates.md describing what changed upstream.
@@ -23,6 +24,8 @@ const SOURCES = [
   { repo: "Elwyn921/Acu361", license: "CC-BY-SA-4.0" },
   { repo: "lm203688/tcm-mkg", license: "MIT" },
 ];
+// Public-domain classical texts transcribed on Wikisource (CC BY-SA).
+const WIKISOURCE_PAGES = ["黃帝內經", "難經", "食療本草", "傷寒論", "金匱要略", "針灸甲乙經", "本草綱目"];
 
 const statePath = join(root, "data/knowledge-state.json");
 const state = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : {};
@@ -58,6 +61,29 @@ for (const src of SOURCES) {
   }
 }
 
+try {
+  const titles = encodeURIComponent(WIKISOURCE_PAGES.join("|"));
+  const res = await fetch(`https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp&titles=${titles}&format=json&formatversion=2`,
+    { headers: { "User-Agent": "HerbMind-knowledge-updater" } });
+  if (!res.ok) throw new Error(`Wikisource API ${res.status}`);
+  const data = await res.json();
+  for (const page of data.query?.pages || []) {
+    const rev = page.revisions?.[0];
+    if (!rev) continue;
+    const key = `wikisource:${page.title}`;
+    const known = state[key]?.sha;
+    const sha = String(rev.revid);
+    if (!known) {
+      items.push({ repo: key, license: "Public domain / CC BY-SA", type: "baseline", sha, date: rev.timestamp || "", note: "First check: baseline recorded, review before first merge." });
+    } else if (known !== sha) {
+      items.push({ repo: key, license: "Public domain / CC BY-SA", type: "upstream-change", previousSha: known, sha, date: rev.timestamp || "", url: `https://zh.wikisource.org/wiki/${encodeURIComponent(page.title)}`, note: "Wikisource transcription changed. Review diff, re-extract entries, strip dosages, then merge manually." });
+    }
+    newState[key] = { sha, date: rev.timestamp || "" };
+  }
+} catch (err) {
+  items.push({ repo: "wikisource", license: "Public domain / CC BY-SA", type: "check-failed", note: String(err.message || err) });
+}
+
 const checkedAt = new Date().toISOString();
 const pending = items.filter((i) => i.type === "upstream-change");
 writeFileSync(join(root, "src/lib/pending-updates.json"), JSON.stringify({
@@ -86,5 +112,5 @@ const md = [
 ].join("\n");
 writeFileSync(join(root, "docs/pending-updates.md"), md);
 
-console.log(`Checked ${SOURCES.length} sources at ${checkedAt}; pending=${pending.length}`);
+console.log(`Checked ${SOURCES.length + WIKISOURCE_PAGES.length} sources at ${checkedAt}; pending=${pending.length}`);
 console.log(`CHANGED=${pending.length ? 1 : 0}`);

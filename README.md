@@ -1,7 +1,7 @@
 # HerbMind — Personal TCM AI Agent (name is provisional, rename freely)
 
 A personal AI agent for Traditional Chinese Medicine, English-first for an international audience.
-The agent has its own curated knowledge base (955 entries, see docs/knowledge-sources.md),
+The agent has its own curated knowledge base (3,010 entries, see docs/knowledge-sources.md),
 retrieval-augmented answers with cited sources, multi-turn conversation with browser-local history,
 plus theory / herbs / formulas / acupoints / wellness articles. DeepSeek is only the underlying
 language-model engine, connected server-side via DEEPSEEK_API_KEY.
@@ -47,7 +47,7 @@ enforcement before charging users.
   and adds a 百度百科 external reference link. Baidu has no free public database API and
   Baike content is copyrighted: it is never scraped or bulk-copied. A real Baidu
   千帆/文心 search integration needs `BAIDU_SEARCH_API_KEY` (optional, not yet provided).
-- `scripts/update-knowledge.mjs` checks the three license-verified upstream datasets;
+- `scripts/update-knowledge.mjs` checks the license-verified upstream datasets and Wikisource classical texts;
   `.github/workflows/update-knowledge.yml` runs it **daily** and opens a pending-review PR
   when upstream changes. Live knowledge never updates without human review/merge.
 - Skill status page: `/skills` (version, entries, pending-review count, sources).

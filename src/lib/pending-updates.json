@@ -1,6 +1,63 @@
 {
-  "checkedAt": "2026-12-14T07:53:43.827Z",
+  "checkedAt": "2026-12-14T10:07:59.454Z",
   "pendingCount": 0,
-  "items": [],
+  "items": [
+    {
+      "repo": "wikisource:難經",
+      "license": "Public domain / CC BY-SA",
+      "type": "baseline",
+      "sha": "2559517",
+      "date": "2025-05-07T20:59:56Z",
+      "note": "First check: baseline recorded, review before first merge."
+    },
+    {
+      "repo": "wikisource:本草綱目",
+      "license": "Public domain / CC BY-SA",
+      "type": "baseline",
+      "sha": "2687691",
+      "date": "2026-04-01T10:46:34Z",
+      "note": "First check: baseline recorded, review before first merge."
+    },
+    {
+      "repo": "wikisource:傷寒論",
+      "license": "Public domain / CC BY-SA",
+      "type": "baseline",
+      "sha": "2607901",
+      "date": "2025-10-18T22:56:23Z",
+      "note": "First check: baseline recorded, review before first merge."
+    },
+    {
+      "repo": "wikisource:黃帝內經",
+      "license": "Public domain / CC BY-SA",
+      "type": "baseline",
+      "sha": "2596804",
+      "date": "2025-09-08T03:48:28Z",
+      "note": "First check: baseline recorded, review before first merge."
+    },
+    {
+      "repo": "wikisource:金匱要略",
+      "license": "Public domain / CC BY-SA",
+      "type": "baseline",
+      "sha": "2598887",
+      "date": "2025-09-20T08:59:53Z",
+      "note": "First check: baseline recorded, review before first merge."
+    },
+    {
+      "repo": "wikisource:食療本草",
+      "license": "Public domain / CC BY-SA",
+      "type": "baseline",
+      "sha": "2490500",
+      "date": "2024-11-13T01:31:57Z",
+      "note": "First check: baseline recorded, review before first merge."
+    },
+    {
+      "repo": "wikisource:針灸甲乙經",
+      "license": "Public domain / CC BY-SA",
+      "type": "baseline",
+      "sha": "2097014",
+      "date": "2022-01-03T02:47:07Z",
+      "note": "First check: baseline recorded, review before first merge."
+    }
+  ],
   "note": "Pending human review. Nothing here is live. Review docs/pending-updates.md, then merge approved entries into src/lib/knowledge.json manually."
 }
