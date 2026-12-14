@@ -11,6 +11,9 @@ type Notice = {
   titleZh: string;
   bodyEn: string;
   bodyZh: string;
+  sourceUrl?: string;
+  sourceEn?: string;
+  sourceZh?: string;
 };
 
 const notices = (noticesData as { notices: Notice[] }).notices;
@@ -73,6 +76,11 @@ export default function NoticeBar() {
             <span className="font-semibold">{n.date}</span>
             <span className="font-semibold"> · {lang === "zh" ? n.titleZh : n.titleEn}</span>
             <div className="text-[#5a6650]">{lang === "zh" ? n.bodyZh : n.bodyEn}</div>
+            {n.sourceUrl && (
+              <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#b5533c] underline">
+                {lang === "zh" ? n.sourceZh ?? "查看来源" : n.sourceEn ?? "Source"}
+              </a>
+            )}
           </li>
         ))}
       </ul>

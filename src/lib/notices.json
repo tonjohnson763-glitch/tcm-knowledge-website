@@ -1,1 +1,75 @@
-{"note": "Homepage update notices. Patrol/maintenance: prepend new items {id, date, titleEn, titleZh, bodyEn, bodyZh}, keep latest ~6. Dismissal is stored per latest id in the visitor browser.", "notices": [{"id": "2026-12-14-language", "date": "2026-12-14", "titleEn": "Language follows you", "titleZh": "语言跟随你", "bodyEn": "The site now follows your browser language, with a menu to switch among major world languages; chat answers follow your selected language.", "bodyZh": "网站语言自动跟随浏览器语言，可在菜单手动切换全球主要语言，问答回答跟随所选语言。"}, {"bodyEn": "The chat page now uses a dark, focused layout with suggestion cards, deep-think and smart-search toggles.", "bodyZh": "问答页改为深色专注聊天界面，带建议问题卡片、深度思考与智能搜索开关。", "date": "2026-12-14", "id": "2026-12-14-chat-ui", "titleEn": "New chat interface", "titleZh": "聊天界面更新"}, {"bodyEn": "Admins can review cloud-extracted entries at /review with the management passcode; pending entries stay private until approved.", "bodyZh": "管理员可用管理口令在 /review 查看云端待审核条目；未批准内容不对外、不被问答引用。", "date": "2026-12-14", "id": "2026-12-14-review-page", "titleEn": "Pending-review page added", "titleZh": "新增待审核查看页"}, {"bodyEn": "Smart search now links to 国家中医药管理局， 中国中医药网， 国家药监局 and 中药材天地网 for live updates (external links only).", "bodyZh": "联网检索新增国家中医药管理局、中国中医药网、国家药监局、中药材天地网参考链接，方便看实时更新（仅外部链接）。", "date": "2026-12-14", "id": "2026-12-14-domestic-sources", "titleEn": "Domestic TCM reference sources added", "titleZh": "新增国内中药参考来源"}, {"bodyEn": "Added public-domain classical texts including 《本草纲目》, 《黄帝内经》, 《伤寒论》 and 《金匮要略》.", "bodyZh": "新增《本草纲目》《黄帝内经》《伤寒论》《金匮要略》等公版古籍条目。", "date": "2026-12-14", "id": "2026-12-14-kb-3010", "titleEn": "Knowledge base expanded to 3,010 entries", "titleZh": "知识库扩充到 3,010 条"}, {"bodyEn": "Chat can search Europe PMC / PubMed live with citations; the herb skill checks sources daily and stages updates for human review.", "bodyZh": "问答可联网检索 Europe PMC / PubMed 并标注来源；中药技能每日自动检查，更新先审核后上线。", "date": "2026-12-14", "id": "2026-12-14-web-daily", "titleEn": "Live literature search + daily auto-learning", "titleZh": "联网检索 + 每日自动学习上线"}]}
+{
+  "note": "Homepage update notices. Patrol/maintenance: prepend new items {id, date, titleEn, titleZh, bodyEn, bodyZh}, keep latest ~6. Dismissal is stored per latest id in the visitor browser.",
+  "notices": [
+    {
+      "id": "2026-12-08-tcm-collaboration",
+      "date": "2026-12-08",
+      "titleZh": "国内动态：三部门印发《综合医院中西医协同能力提升行动方案（2026—2030年）》",
+      "titleEn": "China update: Integrated TCM–Western medicine action plan for general hospitals (2026–2030)",
+      "bodyZh": "国家卫生健康委、国家中医药局、国家疾控局联合印发（国卫医政发〔2026〕16号）：到2030年底综合医院中西医高效协同格局基本形成，中医临床科室设置比例达98%。来源：三部门文件，新华网转载。",
+      "bodyEn": "Issued jointly by China's National Health Commission, National Administration of TCM and National Disease Control Administration: by end-2030, 98% of general hospitals should have TCM clinical departments. Source: official document via Xinhua.",
+      "sourceUrl": "https://www.news.cn/politics/20261208/84e69211b409477b845d44c03a907b02/c.html",
+      "sourceZh": "查看来源（新华网）",
+      "sourceEn": "Source (Xinhua)"
+    },
+    {
+      "id": "2026-11-27-tcm-injection-review",
+      "date": "2026-11-27",
+      "titleZh": "国内动态：中药注射剂上市后研究和评价公告（2026年第112号）",
+      "titleEn": "China update: Post-marketing research & evaluation of TCM injections (Announcement No. 112 of 2026)",
+      "bodyZh": "国家药监局、国家卫生健康委、国家中医药局联合公告：持有人须主动开展中药注射剂上市后研究和评价，确证安全性和有效性；风险大于获益的品种应停产停售。来源：三部门公告。",
+      "bodyEn": "Joint announcement by China's NMPA, National Health Commission and National Administration of TCM: marketing holders must conduct post-marketing research and evaluation of TCM injections; products whose risks outweigh benefits must stop production and sales. Source: official announcement.",
+      "sourceUrl": "https://www.pharnexcloud.com/data/zcfg_4c2f08c2604da5a81ceaf9afcf5bcd25.html",
+      "sourceZh": "查看来源（公告全文）",
+      "sourceEn": "Source (announcement text)"
+    },
+    {
+      "id": "2026-12-14-language",
+      "date": "2026-12-14",
+      "titleEn": "Language follows you",
+      "titleZh": "语言跟随你",
+      "bodyEn": "The site now follows your browser language, with a menu to switch among major world languages; chat answers follow your selected language.",
+      "bodyZh": "网站语言自动跟随浏览器语言，可在菜单手动切换全球主要语言，问答回答跟随所选语言。"
+    },
+    {
+      "id": "2026-12-14-chat-ui",
+      "date": "2026-12-14",
+      "titleEn": "New chat interface",
+      "titleZh": "聊天界面更新",
+      "bodyEn": "The chat page now uses a dark, focused layout with suggestion cards, deep-think and smart-search toggles.",
+      "bodyZh": "问答页改为深色专注聊天界面，带建议问题卡片、深度思考与智能搜索开关。"
+    },
+    {
+      "id": "2026-12-14-review-page",
+      "date": "2026-12-14",
+      "titleEn": "Pending-review page added",
+      "titleZh": "新增待审核查看页",
+      "bodyEn": "Admins can review cloud-extracted entries at /review with the management passcode; pending entries stay private until approved.",
+      "bodyZh": "管理员可用管理口令在 /review 查看云端待审核条目；未批准内容不对外、不被问答引用。"
+    },
+    {
+      "id": "2026-12-14-domestic-sources",
+      "date": "2026-12-14",
+      "titleEn": "Domestic TCM reference sources added",
+      "titleZh": "新增国内中药参考来源",
+      "bodyEn": "Smart search now links to 国家中医药管理局, 中国中医药网, 国家药监局 and 中药材天地网 for live updates (external links only).",
+      "bodyZh": "联网检索新增国家中医药管理局、中国中医药网、国家药监局、中药材天地网参考链接，方便看实时更新（仅外部链接）。"
+    },
+    {
+      "id": "2026-12-14-kb-3010",
+      "date": "2026-12-14",
+      "titleEn": "Knowledge base expanded to 3,010 entries",
+      "titleZh": "知识库扩充到 3,010 条",
+      "bodyEn": "Added public-domain classical texts including 《本草纲目》, 《黄帝内经》, 《伤寒论》 and 《金匮要略》.",
+      "bodyZh": "新增《本草纲目》《黄帝内经》《伤寒论》《金匮要略》等公版古籍条目。"
+    },
+    {
+      "id": "2026-12-14-web-daily",
+      "date": "2026-12-14",
+      "titleEn": "Live literature search + daily auto-learning",
+      "titleZh": "联网检索 + 每日自动学习上线",
+      "bodyEn": "Chat can search Europe PMC / PubMed live with citations; the herb skill checks sources daily and stages updates for human review.",
+      "bodyZh": "问答可联网检索 Europe PMC / PubMed 并标注来源；中药技能每日自动检查，更新先审核后上线。"
+    }
+  ]
+}
