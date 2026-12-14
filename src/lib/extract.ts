@@ -90,3 +90,44 @@ export async function cloudStats(): Promise<{ total: number; pending: number; ap
     return { total: 0, pending: 0, approved: 0, lastExtracted: null, backend: "d1-error" };
   }
 }
+
+export type ReviewEntry = {
+  id: number; title: string; summary: string; source: string; sourceUrl: string;
+  license: string; topic: string; extractedAt: string; reviewStatus: string;
+};
+
+// Admin review queue (called only after EXTRACT_SECRET check in the API route).
+export async function listExtracted(status = "pending"): Promise<ReviewEntry[]> {
+  const db = await getDb();
+  if (!db) return [];
+  const allowed = ["pending", "approved", "rejected", "all"];
+  const s = allowed.includes(status) ? status : "pending";
+  const sql = s === "all"
+    ? "SELECT rowid AS id, title, summary, source, source_url, license, topic, extracted_at, review_status FROM extracted_entries ORDER BY extracted_at DESC LIMIT 100"
+    : "SELECT rowid AS id, title, summary, source, source_url, license, topic, extracted_at, review_status FROM extracted_entries WHERE review_status = ? ORDER BY extracted_at DESC LIMIT 100";
+  const stmt = db.prepare(sql);
+  let results: Record<string, unknown>[];
+  try {
+    results = (s === "all" ? await stmt.all() : await stmt.bind(s).all()).results;
+  } catch { return []; }
+  return results.map((r) => ({
+    id: Number(r.id), title: String(r.title || ""), summary: String(r.summary || ""),
+    source: String(r.source || ""), sourceUrl: String(r.source_url || ""),
+    license: String(r.license || ""), topic: String(r.topic || ""),
+    extractedAt: String(r.extracted_at || ""), reviewStatus: String(r.review_status || ""),
+  }));
+}
+
+// Approve/reject a pending entry. Approval only marks it approved; merging
+// into the live knowledge base stays a manual step.
+export async function reviewExtracted(id: number, status: "approved" | "rejected"): Promise<boolean> {
+  const db = await getDb();
+  if (!db) return false;
+  let res: { meta?: { changes?: number } };
+  try {
+    res = (await db.prepare(
+      "UPDATE extracted_entries SET review_status = ? WHERE rowid = ? AND review_status = 'pending'"
+    ).bind(status, id).run()) as { meta?: { changes?: number } };
+  } catch { return false; }
+  return Number(res?.meta?.changes || 0) > 0;
+}
