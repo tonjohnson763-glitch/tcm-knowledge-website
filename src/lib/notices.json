@@ -2,6 +2,14 @@
   "note": "Homepage update notices. Patrol/maintenance: prepend new items {id, date, titleEn, titleZh, bodyEn, bodyZh}, keep latest ~6. Dismissal is stored per latest id in the visitor browser.",
   "notices": [
     {
+      "id": "2026-12-14-pricing",
+      "date": "2026-12-14",
+      "titleEn": "Pricing & credits page added",
+      "titleZh": "新增定价与积分页",
+      "bodyEn": "Free plan stays 5 questions/day; Pro and credit packs show example USD pricing with payments coming soon. Redemption codes already work — credits are not deducted in demo mode.",
+      "bodyZh": "免费版仍为每天5次提问；专业版与积分包为美元示例定价，支付即将开通。兑换码已可用，演示模式不扣积分。"
+    },
+    {
       "id": "2026-12-08-tcm-collaboration",
       "date": "2026-12-08",
       "titleZh": "国内动态：三部门印发《综合医院中西医协同能力提升行动方案（2026—2030年）》",
@@ -62,14 +70,6 @@
       "titleZh": "知识库扩充到 3,010 条",
       "bodyEn": "Added public-domain classical texts including 《本草纲目》, 《黄帝内经》, 《伤寒论》 and 《金匮要略》.",
       "bodyZh": "新增《本草纲目》《黄帝内经》《伤寒论》《金匮要略》等公版古籍条目。"
-    },
-    {
-      "id": "2026-12-14-web-daily",
-      "date": "2026-12-14",
-      "titleEn": "Live literature search + daily auto-learning",
-      "titleZh": "联网检索 + 每日自动学习上线",
-      "bodyEn": "Chat can search Europe PMC / PubMed live with citations; the herb skill checks sources daily and stages updates for human review.",
-      "bodyZh": "问答可联网检索 Europe PMC / PubMed 并标注来源；中药技能每日自动检查，更新先审核后上线。"
     }
   ]
 }

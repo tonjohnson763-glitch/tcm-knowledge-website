@@ -148,6 +148,7 @@ export const t = {
   nav: {
     home: { zh: "首页", en: "Home" },
     skills: { zh: "技能", en: "Skills" },
+    pricing: { zh: "定价", en: "Pricing" },
     chat: { zh: "问答", en: "Chat" },
     brandSub: { zh: "中医药知识", en: "TCM Knowledge" },
   },

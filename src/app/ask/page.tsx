@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { disclaimerEn, disclaimerZh } from "@/lib/content";
 import { LanguageToggle, t, useLanguage } from "../language";
+import { getAccountId } from "../account";
 
 type Msg = { role: "user" | "assistant"; text: string };
 type WebSource = { name: string; source: string; url: string; year?: string };
@@ -53,13 +54,14 @@ export default function AskPage() {
     setMsgs((m) => [...m, { role: "user", text: q }]);
     setInput("");
     try {
-      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, smartSearch, deepThink, language: lang, languageName, history: msgs.slice(-8).map((m) => ({ role: m.role, content: m.text })) }) });
+      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, smartSearch, deepThink, language: lang, languageName, accountId: getAccountId(), history: msgs.slice(-8).map((m) => ({ role: m.role, content: m.text })) }) });
       const data = await res.json();
       setWebSources(Array.isArray(data.webSources) ? data.webSources : []);
       if (data.demo) setNote(data.message);
       else if (data.answer) setMsgs((m) => [...m, { role: "assistant", text: data.answer }]);
       else setNote(data.error || a.genericError[uiLang]);
       if (typeof data.remaining === "number") setNote((n) => `${n} ${a.remaining[uiLang](data.remaining)}`.trim());
+      if (data.credits?.deducted) setNote((n) => `${n} ${uiLang === "zh" ? `已扣 ${data.credits.deducted} 积分，余额 ${data.credits.balance}。` : `Used ${data.credits.deducted} credits, balance ${data.credits.balance}.`}`.trim());
     } catch {
       setNote(a.networkError[uiLang]);
     } finally { setBusy(false); }
@@ -94,6 +96,7 @@ export default function AskPage() {
             <nav className="mt-6 space-y-1 text-sm">
               <Link href="/" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">{a.home[uiLang]}</Link>
               <Link href="/skills" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">{a.skills[uiLang]}</Link>
+              <Link href="/pricing" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">{uiLang === "zh" ? "💳 定价与积分" : "💳 Pricing & credits"}</Link>
             </nav>
             {msgs.length > 0 && (
               <div className="mt-6 min-h-0 flex-1 overflow-y-auto">

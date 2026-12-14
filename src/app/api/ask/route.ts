@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { retrieve, formatContext } from "@/lib/retrieval";
 import { webSearch, formatWebContext, baiduReference, domesticReferences } from "@/lib/web-search";
+import { CREDIT_COST_DEEP_THINK, CREDIT_COST_STANDARD, FREE_DAILY_QUESTIONS, refundCredits, spendCredits, validAccountId } from "@/lib/credits";
 
 export const dynamic = "force-dynamic";
 
@@ -8,19 +9,26 @@ export const dynamic = "force-dynamic";
 // Limitation: counters reset when the isolate recycles and are not shared
 // across isolates/regions, so this is a soft anti-abuse limit, not a hard
 // quota. Move to D1/KV for strict enforcement before charging users.
-const DAILY_LIMIT = 5;
+const DAILY_LIMIT = FREE_DAILY_QUESTIONS;
 const counters = new Map<string, { day: string; count: number }>();
 
-function checkLimit(ip: string): { allowed: boolean; remaining: number } {
+// Free quota first; beyond it, credits are spent (see lib/credits.ts).
+function peekLimit(ip: string): { freeAvailable: boolean; remaining: number } {
+  const day = new Date().toISOString().slice(0, 10);
+  const entry = counters.get(ip);
+  if (!entry || entry.day !== day) return { freeAvailable: true, remaining: DAILY_LIMIT };
+  return { freeAvailable: entry.count < DAILY_LIMIT, remaining: Math.max(0, DAILY_LIMIT - entry.count) };
+}
+
+function consumeFree(ip: string): number {
   const day = new Date().toISOString().slice(0, 10);
   const entry = counters.get(ip);
   if (!entry || entry.day !== day) {
     counters.set(ip, { day, count: 1 });
-    return { allowed: true, remaining: DAILY_LIMIT - 1 };
+    return DAILY_LIMIT - 1;
   }
-  if (entry.count >= DAILY_LIMIT) return { allowed: false, remaining: 0 };
   entry.count += 1;
-  return { allowed: true, remaining: DAILY_LIMIT - entry.count };
+  return Math.max(0, DAILY_LIMIT - entry.count);
 }
 
 const SYSTEM_PROMPT = `You are a Traditional Chinese Medicine (TCM) education assistant for an international audience.
@@ -40,6 +48,7 @@ export async function POST(req: NextRequest) {
   let deepThink = false;
   let language = "en";
   let languageName = "English";
+  let accountId = "";
   try {
     const body = await req.json();
     question = String(body?.question || "").trim().slice(0, 500);
@@ -47,6 +56,7 @@ export async function POST(req: NextRequest) {
     if (typeof body?.languageName === "string" && body.languageName.length <= 40) languageName = body.languageName.replace(/[^a-zA-Z ()-]/g, "");
     smartSearch = body?.smartSearch === true;
     deepThink = body?.deepThink === true;
+    if (validAccountId(body?.accountId)) accountId = body.accountId;
     if (Array.isArray(body?.history)) {
       history = body.history.slice(-8)
         .filter((m: { role?: string; content?: string }) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
@@ -58,9 +68,32 @@ export async function POST(req: NextRequest) {
   if (!question) return NextResponse.json({ error: "Please enter a question." }, { status: 400 });
 
   const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const { allowed, remaining } = checkLimit(ip);
-  if (!allowed) {
-    return NextResponse.json({ error: "Daily free question limit reached. Please come back tomorrow.", remaining: 0 }, { status: 429 });
+  const apiKey = process.env.DEEPSEEK_API_KEY;
+  const demo = !apiKey;
+  const cost = deepThink ? CREDIT_COST_DEEP_THINK : CREDIT_COST_STANDARD;
+  let remaining = 0;
+  let creditsSpent = 0;
+  let creditBalance: number | null = null;
+  const peek = peekLimit(ip);
+  if (peek.freeAvailable) {
+    remaining = consumeFree(ip);
+  } else if (demo) {
+    // Demo mode: credits are never deducted (explicitly labelled in reply).
+    remaining = 0;
+  } else if (accountId) {
+    const spent = await spendCredits(accountId, cost, deepThink ? "ask_deep_think" : "ask_standard");
+    creditBalance = spent.balance;
+    if (!spent.ok) {
+      return NextResponse.json({
+        error: language.startsWith("zh")
+          ? "今日免费提问已用完，积分不足。可在定价页兑换积分，或明天再来。"
+          : "Daily free questions used up and not enough credits. Redeem credits on the pricing page, or come back tomorrow.",
+        remaining: 0, credits: { cost, balance: creditBalance }, pricingUrl: "/pricing",
+      }, { status: 429 });
+    }
+    creditsSpent = cost;
+  } else {
+    return NextResponse.json({ error: "Daily free question limit reached. Please come back tomorrow.", remaining: 0, pricingUrl: "/pricing" }, { status: 429 });
   }
 
   const webHits = smartSearch ? await webSearch(question) : [];
@@ -68,8 +101,7 @@ export async function POST(req: NextRequest) {
   const domesticRefs = smartSearch ? domesticReferences(question) : [];
   const webSources = [...webHits, ...(baiduRef ? [baiduRef] : []), ...domesticRefs].map((h) => ({ name: h.title, source: h.source, url: h.url, year: h.year }));
 
-  const apiKey = process.env.DEEPSEEK_API_KEY;
-  if (!apiKey) {
+  if (demo) {
     return NextResponse.json({
       demo: true,
       message: language.startsWith("zh")
@@ -80,6 +112,7 @@ export async function POST(req: NextRequest) {
           ? "Demo mode: the Agent engine is not connected yet (DEEPSEEK_API_KEY not configured). Live literature search ran — see sources below; knowledge-base retrieval is also active."
           : "Demo mode: the Agent engine is not connected yet (DEEPSEEK_API_KEY not configured). Knowledge-base retrieval is active; browse the category articles meanwhile."),
       remaining,
+      credits: { cost, deducted: 0, demo: true },
       sources: retrieve(question).map((h) => ({ name: h.nameEn || h.nameZh, source: h.source })),
       webSources,
     });
@@ -112,13 +145,18 @@ export async function POST(req: NextRequest) {
         : status === 401 || status === 403 ? "AI service configuration error."
         : status === 429 ? "AI service is busy. Please try again shortly."
         : "AI service error. Please try again later.";
+      if (creditsSpent && accountId) await refundCredits(accountId, creditsSpent, "refund_ai_error");
       return NextResponse.json({ error: msg, remaining }, { status: 502 });
     }
     const data = await res.json();
     const answer = data?.choices?.[0]?.message?.content?.trim();
-    if (!answer) return NextResponse.json({ error: "Empty AI response. Please try again.", remaining }, { status: 502 });
-    return NextResponse.json({ answer, language, remaining, sources: hits.map((h) => ({ name: h.nameEn || h.nameZh, source: h.source })), webSources });
+    if (!answer) {
+      if (creditsSpent && accountId) await refundCredits(accountId, creditsSpent, "refund_empty_response");
+      return NextResponse.json({ error: "Empty AI response. Please try again.", remaining }, { status: 502 });
+    }
+    return NextResponse.json({ answer, language, remaining, credits: { cost, deducted: creditsSpent, balance: creditBalance }, sources: hits.map((h) => ({ name: h.nameEn || h.nameZh, source: h.source })), webSources });
   } catch {
+    if (creditsSpent && accountId) await refundCredits(accountId, creditsSpent, "refund_network_error");
     return NextResponse.json({ error: "Network error reaching the AI service.", remaining }, { status: 502 });
   }
 }

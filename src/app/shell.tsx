@@ -13,6 +13,7 @@ export function SiteHeader() {
         <nav className="flex items-center gap-3 text-sm sm:gap-4">
           <Link href="/" className="hover:underline">{t.nav.home[lang]}</Link>
           <Link href="/skills" className="hover:underline">{t.nav.skills[lang]}</Link>
+          <Link href="/pricing" className="hover:underline">{t.nav.pricing[lang]}</Link>
           <Link href="/ask" className="rounded-full bg-[#b5533c] px-3 py-1 font-semibold hover:opacity-90">{t.nav.chat[lang]}</Link>
           <LanguageToggle />
         </nav>
