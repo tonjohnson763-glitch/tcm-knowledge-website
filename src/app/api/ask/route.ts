@@ -25,7 +25,7 @@ function checkLimit(ip: string): { allowed: boolean; remaining: number } {
 
 const SYSTEM_PROMPT = `You are a Traditional Chinese Medicine (TCM) education assistant for an international audience.
 Rules:
-- Answer in the same language as the user's question (English question -> English answer; Chinese question -> Chinese answer).
+- Answer in the site language specified below, even if the question is written in another language, unless the user explicitly asks for a different answer language. Write the disclaimer in that same language too.
 - Educational information only. Never diagnose, never prescribe, never recommend dosages or specific treatment plans for an individual.
 - Distinguish traditional TCM theory from modern scientific evidence; note uncertainty and known herb-drug interactions where relevant.
 - If the user describes emergency symptoms (chest pain, vomiting blood, black stools, difficulty breathing, stroke signs, severe allergic reaction), tell them to seek emergency care immediately and do not offer TCM treatment advice for it.
@@ -38,9 +38,13 @@ export async function POST(req: NextRequest) {
   let history: { role: string; content: string }[] = [];
   let smartSearch = false;
   let deepThink = false;
+  let language = "en";
+  let languageName = "English";
   try {
     const body = await req.json();
     question = String(body?.question || "").trim().slice(0, 500);
+    if (typeof body?.language === "string" && /^[a-zA-Z-]{2,12}$/.test(body.language)) language = body.language;
+    if (typeof body?.languageName === "string" && body.languageName.length <= 40) languageName = body.languageName.replace(/[^a-zA-Z ()-]/g, "");
     smartSearch = body?.smartSearch === true;
     deepThink = body?.deepThink === true;
     if (Array.isArray(body?.history)) {
@@ -68,9 +72,13 @@ export async function POST(req: NextRequest) {
   if (!apiKey) {
     return NextResponse.json({
       demo: true,
-      message: smartSearch
-        ? "Demo mode: the Agent engine is not connected yet (DEEPSEEK_API_KEY not configured). Live literature search ran — see sources below; knowledge-base retrieval is also active."
-        : "Demo mode: the Agent engine is not connected yet (DEEPSEEK_API_KEY not configured). Knowledge-base retrieval is active; browse the category articles meanwhile.",
+      message: language.startsWith("zh")
+        ? (smartSearch
+          ? "演示模式：Agent 引擎尚未连接（未配置 DEEPSEEK_API_KEY）。联网文献检索已运行，来源见下方；知识库检索也已启用。"
+          : "演示模式：Agent 引擎尚未连接（未配置 DEEPSEEK_API_KEY）。知识库检索已启用，可先浏览分类文章。")
+        : (smartSearch
+          ? "Demo mode: the Agent engine is not connected yet (DEEPSEEK_API_KEY not configured). Live literature search ran — see sources below; knowledge-base retrieval is also active."
+          : "Demo mode: the Agent engine is not connected yet (DEEPSEEK_API_KEY not configured). Knowledge-base retrieval is active; browse the category articles meanwhile."),
       remaining,
       sources: retrieve(question).map((h) => ({ name: h.nameEn || h.nameZh, source: h.source })),
       webSources,
@@ -91,7 +99,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         model: deepThink ? "deepseek-v4-pro" : (process.env.DEEPSEEK_MODEL || "deepseek-flash"),
         messages: [
-          { role: "system", content: SYSTEM_PROMPT + contextBlock + webBlock },
+          { role: "system", content: SYSTEM_PROMPT + `\n- Site language: ${languageName} (${language}). Answer in ${languageName}.` + contextBlock + webBlock },
           ...history,
           { role: "user", content: question },
         ],
@@ -109,7 +117,7 @@ export async function POST(req: NextRequest) {
     const data = await res.json();
     const answer = data?.choices?.[0]?.message?.content?.trim();
     if (!answer) return NextResponse.json({ error: "Empty AI response. Please try again.", remaining }, { status: 502 });
-    return NextResponse.json({ answer, remaining, sources: hits.map((h) => ({ name: h.nameEn || h.nameZh, source: h.source })), webSources });
+    return NextResponse.json({ answer, language, remaining, sources: hits.map((h) => ({ name: h.nameEn || h.nameZh, source: h.source })), webSources });
   } catch {
     return NextResponse.json({ error: "Network error reaching the AI service.", remaining }, { status: 502 });
   }

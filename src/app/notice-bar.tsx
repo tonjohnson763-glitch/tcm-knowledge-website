@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import noticesData from "@/lib/notices.json";
+import { t, useLanguage } from "./language";
 
 type Notice = {
   id: string;
@@ -24,6 +25,7 @@ function subscribeDismissed(onChange: () => void) {
 }
 
 export default function NoticeBar() {
+  const { uiLang: lang } = useLanguage();
   const [expanded, setExpanded] = useState(false);
   const [dismissedNow, setDismissedNow] = useState(false);
   const latest = notices[0];
@@ -53,13 +55,13 @@ export default function NoticeBar() {
   const shown = expanded ? notices : [latest];
 
   return (
-    <section aria-label="Site updates 网站更新通知" className="mb-4 rounded-2xl border border-[#d8cfb8] bg-[#fff8e6] px-4 py-3 text-[#22301f]">
+    <section aria-label={t.notice.heading[lang]} className="mb-4 rounded-2xl border border-[#d8cfb8] bg-[#fff8e6] px-4 py-3 text-[#22301f]">
       <div className="flex items-start justify-between gap-3">
-        <h2 className="text-sm font-bold">📣 Updates 更新通知</h2>
+        <h2 className="text-sm font-bold">{t.notice.heading[lang]}</h2>
         <button
           type="button"
           onClick={dismiss}
-          aria-label="Dismiss notices 关闭通知"
+          aria-label={t.notice.dismiss[lang]}
           className="shrink-0 rounded-full border border-[#d8cfb8] bg-white/70 px-2 py-0.5 text-xs font-semibold text-[#5a6650]"
         >
           ✕
@@ -69,10 +71,8 @@ export default function NoticeBar() {
         {shown.map((n) => (
           <li key={n.id} className="text-sm leading-relaxed">
             <span className="font-semibold">{n.date}</span>
-            <span className="font-semibold"> · {n.titleZh}</span>
-            <span className="text-[#5a6650]"> / {n.titleEn}</span>
-            <div className="text-[#5a6650]">{n.bodyZh}</div>
-            <div className="text-xs text-[#8a7a52]">{n.bodyEn}</div>
+            <span className="font-semibold"> · {lang === "zh" ? n.titleZh : n.titleEn}</span>
+            <div className="text-[#5a6650]">{lang === "zh" ? n.bodyZh : n.bodyEn}</div>
           </li>
         ))}
       </ul>
@@ -82,7 +82,7 @@ export default function NoticeBar() {
           onClick={() => setExpanded((v) => !v)}
           className="mt-2 text-xs font-semibold text-[#b5533c] underline"
         >
-          {expanded ? "收起 Show less" : `查看全部 ${notices.length} 条 View all updates`}
+          {expanded ? t.notice.showLess[lang] : t.notice.viewAll[lang](notices.length)}
         </button>
       )}
     </section>

@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { disclaimerEn } from "@/lib/content";
+import { disclaimerEn, disclaimerZh } from "@/lib/content";
+import { LanguageToggle, t, useLanguage } from "../language";
 
 type Msg = { role: "user" | "assistant"; text: string };
 type WebSource = { name: string; source: string; url: string; year?: string };
@@ -14,6 +15,8 @@ const SUGGESTIONS = [
 ];
 
 export default function AskPage() {
+  const { lang, uiLang, languageName } = useLanguage();
+  const a = t.ask;
   const [input, setInput] = useState("");
   const [msgs, setMsgs] = useState<Msg[]>(() => {
     if (typeof window === "undefined") return [];
@@ -50,15 +53,15 @@ export default function AskPage() {
     setMsgs((m) => [...m, { role: "user", text: q }]);
     setInput("");
     try {
-      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, smartSearch, deepThink, history: msgs.slice(-8).map((m) => ({ role: m.role, content: m.text })) }) });
+      const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, smartSearch, deepThink, language: lang, languageName, history: msgs.slice(-8).map((m) => ({ role: m.role, content: m.text })) }) });
       const data = await res.json();
       setWebSources(Array.isArray(data.webSources) ? data.webSources : []);
       if (data.demo) setNote(data.message);
       else if (data.answer) setMsgs((m) => [...m, { role: "assistant", text: data.answer }]);
-      else setNote(data.error || "Something went wrong. Please try again.");
-      if (typeof data.remaining === "number") setNote((n) => `${n} Free questions left today: ${data.remaining}.`.trim());
+      else setNote(data.error || a.genericError[uiLang]);
+      if (typeof data.remaining === "number") setNote((n) => `${n} ${a.remaining[uiLang](data.remaining)}`.trim());
     } catch {
-      setNote("Network error. Please try again.");
+      setNote(a.networkError[uiLang]);
     } finally { setBusy(false); }
   }
 
@@ -71,11 +74,11 @@ export default function AskPage() {
     <div className="fixed inset-0 z-50 flex flex-col bg-black font-sans text-white">
       {/* Top bar */}
       <header className="flex items-center justify-between px-4 py-3">
-        <button onClick={() => setDrawer(true)} aria-label="Menu 菜单" className="rounded-full p-2 text-white/85 hover:bg-white/10">
+        <button onClick={() => setDrawer(true)} aria-label={a.menu[uiLang]} className="rounded-full p-2 text-white/85 hover:bg-white/10">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
-        <div className="text-[15px] font-medium text-white/90">HerbMind <span className="text-white/50">中医药问答</span></div>
-        <button onClick={newChat} aria-label="New chat 新对话" className="rounded-full p-2 text-white/85 hover:bg-white/10">
+        <div className="flex items-center gap-2 text-[15px] font-medium text-white/90">HerbMind <span className="hidden text-white/50 sm:inline">{a.brandSub[uiLang]}</span><LanguageToggle dark /></div>
+        <button onClick={newChat} aria-label={a.newChat[uiLang]} className="rounded-full p-2 text-white/85 hover:bg-white/10">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
         </button>
       </header>
@@ -86,20 +89,20 @@ export default function AskPage() {
           <div className="absolute inset-0 bg-black/60" onClick={() => setDrawer(false)} />
           <aside className="absolute left-0 top-0 flex h-full w-72 max-w-[85vw] flex-col bg-[#171717] p-4">
             <div className="text-lg font-bold">HerbMind</div>
-            <p className="mt-1 text-xs text-white/50">中医药个人 Agent · 3,010 条知识库</p>
-            <button onClick={newChat} className="mt-5 rounded-full bg-[#4d6bfe] px-4 py-2.5 text-sm font-semibold text-white">＋ 新对话 New chat</button>
+            <p className="mt-1 text-xs text-white/50">{a.drawerSub[uiLang]}</p>
+            <button onClick={newChat} className="mt-5 rounded-full bg-[#4d6bfe] px-4 py-2.5 text-sm font-semibold text-white">＋ {a.newChat[uiLang]}</button>
             <nav className="mt-6 space-y-1 text-sm">
-              <Link href="/" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">🏠 首页 Home</Link>
-              <Link href="/skills" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">🌿 中药技能 Skills</Link>
+              <Link href="/" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">{a.home[uiLang]}</Link>
+              <Link href="/skills" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">{a.skills[uiLang]}</Link>
             </nav>
             {msgs.length > 0 && (
               <div className="mt-6 min-h-0 flex-1 overflow-y-auto">
-                <p className="px-3 text-xs text-white/40">历史对话 History</p>
+                <p className="px-3 text-xs text-white/40">{a.history[uiLang]}</p>
                 <p className="mt-2 truncate rounded-lg bg-white/5 px-3 py-2.5 text-sm text-white/80">{msgs.find((m) => m.role === "user")?.text}</p>
-                <button onClick={newChat} className="mt-3 px-3 text-xs font-semibold text-[#ff8a75] underline">清除历史 Clear history</button>
+                <button onClick={newChat} className="mt-3 px-3 text-xs font-semibold text-[#ff8a75] underline">{a.clearHistory[uiLang]}</button>
               </div>
             )}
-            <p className="mt-auto pt-4 text-[11px] leading-relaxed text-white/40">{disclaimerEn}</p>
+            <p className="mt-auto pt-4 text-[11px] leading-relaxed text-white/40">{uiLang === "zh" ? disclaimerZh : disclaimerEn}</p>
           </aside>
         </div>
       )}
@@ -110,16 +113,14 @@ export default function AskPage() {
           {msgs.length === 0 ? (
             <div className="flex flex-col items-center pt-[16vh] text-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#4d6bfe]/15 text-3xl">🌿</div>
-              <h1 className="mt-5 text-[26px] font-semibold">嗨！今天想聊些什么？</h1>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-white/50">
-                Ask in English or Chinese — answers cite the knowledge base and live literature. 教育科普，不替代医疗建议。
-              </p>
+              <h1 className="mt-5 text-[26px] font-semibold">{a.welcome[uiLang]}</h1>
+<p className="mt-2 max-w-md text-sm leading-relaxed text-white/50">{a.welcomeSub[uiLang]}</p>
               <div className="mt-8 grid w-full max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {SUGGESTIONS.map((s) => (
-                  <button key={s.zh} onClick={() => send(s.zh)} disabled={busy}
+                  <button key={s.zh} onClick={() => send(uiLang === "zh" ? s.zh : s.en)} disabled={busy}
                     className="rounded-2xl border border-white/10 bg-[#1c1c1e] px-4 py-3.5 text-left hover:border-white/25 disabled:opacity-50">
-                    <span className="block text-sm text-white/90">{s.zh}</span>
-                    <span className="mt-0.5 block text-xs text-white/40">{s.en}</span>
+                    <span className="block text-sm text-white/90">{uiLang === "zh" ? s.zh : s.en}</span>
+                    <span className="mt-0.5 block text-xs text-white/40">{uiLang === "zh" ? s.en : s.zh}</span>
                   </button>
                 ))}
               </div>
@@ -141,7 +142,7 @@ export default function AskPage() {
               {busy && (
                 <div className="flex gap-3">
                   <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4d6bfe]/15 text-base">🌿</div>
-                  <p className="pt-1.5 text-sm text-white/50">{deepThink ? "深度思考中…" : "思考中…"} Thinking…</p>
+                  <p className="pt-1.5 text-sm text-white/50">{deepThink ? a.deepThinking[uiLang] : a.thinking[uiLang]}</p>
                 </div>
               )}
             </div>
@@ -150,7 +151,7 @@ export default function AskPage() {
           {note && <p className="mx-auto mt-4 max-w-xl rounded-2xl border border-[#b5533c]/40 bg-[#b5533c]/10 px-4 py-3 text-sm leading-relaxed text-[#ffb59f]">{note}</p>}
           {webSources.length > 0 && (
             <div className="mt-4 rounded-2xl border border-white/10 bg-[#1c1c1e] px-4 py-3 text-xs">
-              <p className="font-semibold text-white/60">联网来源 Live sources</p>
+              <p className="font-semibold text-white/60">{a.liveSources[uiLang]}</p>
               <ul className="mt-1.5 space-y-1.5">
                 {webSources.map((w, i) => (
                   <li key={i} className="leading-relaxed">[W{i + 1}] <a className="text-[#8fb0ff] underline" href={w.url} target="_blank" rel="noreferrer">{w.name}</a> <span className="text-white/40">{w.source}{w.year ? ` · ${w.year}` : ""}</span></li>
@@ -170,26 +171,26 @@ export default function AskPage() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
-              placeholder="发消息给 HerbMind… Ask anything about TCM"
+              placeholder={a.placeholder[uiLang]}
               maxLength={500}
               rows={2}
               className="max-h-36 w-full resize-none bg-transparent text-[15px] leading-relaxed text-white outline-none placeholder:text-white/35"
             />
             <div className="mt-1.5 flex items-center gap-2">
               <button onClick={() => setDeepThink((v) => !v)} aria-pressed={deepThink} className={capsule(deepThink)}>
-                ⚛ 深度思考
+                {a.deepThink[uiLang]}
               </button>
               <button onClick={() => setSmartSearch((v) => !v)} aria-pressed={smartSearch} className={capsule(smartSearch)}>
-                🌐 智能搜索
+                {a.smartSearch[uiLang]}
               </button>
               <div className="flex-1" />
-              <button onClick={() => send()} disabled={busy || !input.trim()} aria-label="Send 发送"
+              <button onClick={() => send()} disabled={busy || !input.trim()} aria-label={a.send[uiLang]}
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4d6bfe] text-white disabled:bg-white/15 disabled:text-white/40">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
               </button>
             </div>
           </div>
-          <p className="mt-2 text-center text-[11px] text-white/35">内容由 AI 生成，仅供教育科普，不替代医疗建议 · Educational only, not medical advice</p>
+          <p className="mt-2 text-center text-[11px] text-white/35">{a.footer[uiLang]}</p>
         </div>
       </div>
     </div>
