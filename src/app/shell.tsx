@@ -28,6 +28,12 @@ export function SiteFooter() {
     <footer className="border-t border-[#d8cfb8] bg-[#efe8d8]">
       <div className="mx-auto max-w-3xl px-4 py-5 text-xs leading-relaxed text-[#5a6650]">
         <p>{lang === "zh" ? disclaimerZh : disclaimerEn}</p>
+        <nav className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-semibold">
+          <Link href="/privacy" className="hover:underline">{lang === "zh" ? "隐私政策" : "Privacy Policy"}</Link>
+          <Link href="/terms" className="hover:underline">{lang === "zh" ? "服务条款" : "Terms of Service"}</Link>
+          <Link href="/refund" className="hover:underline">{lang === "zh" ? "退款政策" : "Refund Policy"}</Link>
+          <a href="mailto:tonjohnson763@gmail.com" className="hover:underline">{lang === "zh" ? "客服邮箱" : "Support"}: tonjohnson763@gmail.com</a>
+        </nav>
       </div>
     </footer>
   );

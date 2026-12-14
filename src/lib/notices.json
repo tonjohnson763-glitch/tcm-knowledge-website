@@ -2,6 +2,14 @@
   "note": "Homepage update notices. Patrol/maintenance: prepend new items {id, date, titleEn, titleZh, bodyEn, bodyZh}, keep latest ~6. Dismissal is stored per latest id in the visitor browser.",
   "notices": [
     {
+      "id": "2026-12-14-policy-pages",
+      "date": "2026-12-14",
+      "titleEn": "Privacy, terms & refund pages live",
+      "titleZh": "隐私/条款/退款政策页上线",
+      "bodyEn": "Privacy Policy, Terms of Service and Refund Policy are now published (footer links), with support email tonjohnson763@gmail.com — ready for payment-provider review.",
+      "bodyZh": "隐私政策、服务条款、退款政策已上线（页脚入口），客服邮箱 tonjohnson763@gmail.com，可供支付平台审核查看。"
+    },
+    {
       "id": "2026-12-14-single-price-399",
       "date": "2026-12-14",
       "titleEn": "Single full answer: $3.99",
