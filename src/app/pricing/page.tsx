@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CREDIT_COST_DEEP_THINK, CREDIT_COST_STANDARD, CREDIT_PACKS, FREE_DAILY_QUESTIONS, PLANS } from "@/lib/credits";
+import { CREDIT_COST_DEEP_THINK, CREDIT_COST_STANDARD, CREDIT_PACKS, FREE_DAILY_QUESTIONS, PLANS, SINGLE_ANSWER } from "@/lib/credits";
 import { getAccountId } from "../account";
 import { useLanguage } from "../language";
 
@@ -49,7 +49,6 @@ export default function PricingPage() {
   }
 
   const free = PLANS[0];
-  const pro = PLANS[1];
   const card = "rounded-2xl border border-[#d8cfb8] bg-white/70 p-5 shadow-sm";
   const soonBtn = "mt-4 w-full cursor-not-allowed rounded-full bg-[#8a7a52]/40 px-4 py-2 text-sm font-semibold text-white";
 
@@ -58,8 +57,8 @@ export default function PricingPage() {
       <h1 className="text-3xl font-bold text-[#22301f]">{zh ? "定价" : "Pricing"}</h1>
       <p className="mt-2 text-sm leading-relaxed text-[#5a6650]">
         {zh
-          ? `免费版每天 ${FREE_DAILY_QUESTIONS} 次提问。超出后可用积分继续：普通提问 ${CREDIT_COST_STANDARD} 积分/次，深度思考 ${CREDIT_COST_DEEP_THINK} 积分/次。`
-          : `The free plan includes ${FREE_DAILY_QUESTIONS} questions a day. Beyond that, credits keep you going: ${CREDIT_COST_STANDARD} credit per standard question, ${CREDIT_COST_DEEP_THINK} for deep think.`}
+          ? `免费版每天 ${FREE_DAILY_QUESTIONS} 次预览答案（要点+方案框架）。完整答案按次付费解锁：普通完整答案 ${CREDIT_COST_STANDARD} 积分/次，深度思考完整答案 ${CREDIT_COST_DEEP_THINK} 积分/次。无月卡、无订阅、无自动续费，用多少付多少。`
+          : `Free: ${FREE_DAILY_QUESTIONS} preview answer a day (key points + outline). Full answers are pay-per-use: ${CREDIT_COST_STANDARD} credit per standard full answer, ${CREDIT_COST_DEEP_THINK} for deep think. No monthly plan, no subscription, no auto-renewal — pay only for what you use.`}
       </p>
       <p className="mt-2 inline-block rounded-full bg-[#b5533c]/10 px-3 py-1 text-xs font-semibold text-[#b5533c]">
         {zh ? "支付即将开通（Coming soon）——现在不收钱" : "Payments coming soon — nothing is charged yet"}
@@ -75,7 +74,7 @@ export default function PricingPage() {
           <h2 className="text-lg font-bold text-[#22301f]">{zh ? "免费版" : "Free"}</h2>
           <p className="mt-1 text-3xl font-bold text-[#22301f]">$0</p>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#5a6650]">
-            <li>{zh ? `每天 ${free.dailyFree} 次提问` : `${free.dailyFree} questions per day`}</li>
+            <li>{zh ? `每天 ${free.dailyFree} 次预览答案（要点+方案框架+来源）` : `${free.dailyFree} preview answer per day (key points, outline & sources)`}</li>
             <li>{zh ? "3,010 条知识库 + 来源引用" : "3,010-entry knowledge base with citations"}</li>
             <li>{zh ? "智能搜索联网文献" : "Smart-search live literature"}</li>
             <li>{zh ? "全球语言切换" : "World-language switching"}</li>
@@ -86,12 +85,12 @@ export default function PricingPage() {
         </div>
 
         <div className={`${card} border-[#b5533c]/50`}>
-          <h2 className="text-lg font-bold text-[#22301f]">{zh ? "专业版" : "Pro"} <span className="text-xs font-semibold text-[#b5533c]">{zh ? "示例定价" : "example pricing"}</span></h2>
-          <p className="mt-1 text-3xl font-bold text-[#22301f]">${pro.priceUsd}<span className="text-sm font-normal text-[#5a6650]">{zh ? " /月" : " /month"}</span></p>
+          <h2 className="text-lg font-bold text-[#22301f]">{zh ? "单次完整答案" : "Single full answer"} <span className="text-xs font-semibold text-[#b5533c]">{zh ? "按次付费 · 示例定价" : "pay per use · example pricing"}</span></h2>
+          <p className="mt-1 text-3xl font-bold text-[#22301f]">${SINGLE_ANSWER.priceUsd}<span className="text-sm font-normal text-[#5a6650]">{zh ? " /次" : " /answer"}</span></p>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#5a6650]">
-            <li>{zh ? `每月 ${pro.credits} 积分（约 ${pro.credits} 次普通提问）` : `${pro.credits} credits monthly (~${pro.credits} standard questions)`}</li>
-            <li>{zh ? "包含免费版全部功能" : "Everything in Free"}</li>
-            <li>{zh ? "深度思考优先额度" : "Deep-think allowance included"}</li>
+            <li>{zh ? `解锁 1 次完整详细科普答案（${SINGLE_ANSWER.credits} 积分）` : `Unlocks 1 full detailed educational answer (${SINGLE_ANSWER.credits} credit)`}</li>
+            <li>{zh ? `深度思考完整答案 ${CREDIT_COST_DEEP_THINK} 积分/次` : `Deep-think full answer: ${CREDIT_COST_DEEP_THINK} credits each`}</li>
+            <li>{zh ? "无月卡、无订阅、无自动续费" : "No monthly plan, no subscription, no auto-renewal"}</li>
           </ul>
           <button disabled className={soonBtn}>{zh ? "支付即将开通" : "Coming soon"}</button>
         </div>
@@ -129,8 +128,8 @@ export default function PricingPage() {
 
       <p className="mt-6 text-xs leading-relaxed text-[#5a6650]">
         {zh
-          ? "说明：付费只购买提问次数/积分，不承诺诊断、治疗或疗效；HerbMind 仅供教育科普，不替代医疗建议。示例定价可能调整，正式收费前会提前通知。演示模式下不扣积分。"
-          : "Note: paid plans buy questions/credits only — no diagnosis, treatment or efficacy is promised. HerbMind is educational only and not medical advice. Example pricing may change; you will be notified before any charging begins. Credits are not deducted in demo mode."}
+          ? "说明：按次付费只购买完整科普答案/积分，不承诺诊断、治疗或疗效；无月卡、无订阅、无自动续费。HerbMind 仅供教育科普，不替代医疗建议。示例定价可能调整，正式收费前会提前通知。演示模式下不扣积分。"
+          : "Note: pay-per-use buys full educational answers/credits only — no diagnosis, treatment or efficacy is promised, and there is no monthly plan, subscription or auto-renewal. HerbMind is educational only and not medical advice. Example pricing may change; you will be notified before any charging begins. Credits are not deducted in demo mode."}
       </p>
     </div>
   );

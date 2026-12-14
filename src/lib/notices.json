@@ -2,12 +2,20 @@
   "note": "Homepage update notices. Patrol/maintenance: prepend new items {id, date, titleEn, titleZh, bodyEn, bodyZh}, keep latest ~6. Dismissal is stored per latest id in the visitor browser.",
   "notices": [
     {
+      "id": "2026-12-14-free-preview",
+      "date": "2026-12-14",
+      "titleEn": "Free plan: 1 preview answer a day",
+      "titleZh": "免费版调整：每天1次预览答案",
+      "bodyEn": "Free users now get 1 preview answer per day with key points and an outline; full answers are pay-per-use with credits — no monthly plan, subscription or auto-renewal. Demo mode shows the same preview and lock, with no credits deducted.",
+      "bodyZh": "免费用户每天可获1次预览答案（要点+方案框架），完整答案按次用积分解锁——无月卡、无订阅、无自动续费。演示模式同样展示预览与锁定样式，不扣积分。"
+    },
+    {
       "id": "2026-12-14-pricing",
       "date": "2026-12-14",
       "titleEn": "Pricing & credits page added",
       "titleZh": "新增定价与积分页",
-      "bodyEn": "Free plan stays 5 questions/day; Pro and credit packs show example USD pricing with payments coming soon. Redemption codes already work — credits are not deducted in demo mode.",
-      "bodyZh": "免费版仍为每天5次提问；专业版与积分包为美元示例定价，支付即将开通。兑换码已可用，演示模式不扣积分。"
+      "bodyEn": "Pay-per-use pricing: single full answer and credit packs at example USD prices, payments coming soon. No monthly plan or subscription. Redemption codes already work.",
+      "bodyZh": "按次付费定价：单次完整答案与积分包为美元示例定价，支付即将开通，无月卡无订阅。兑换码已可用。"
     },
     {
       "id": "2026-12-08-tcm-collaboration",

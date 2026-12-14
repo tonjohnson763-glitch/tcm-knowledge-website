@@ -5,7 +5,7 @@ import { disclaimerEn, disclaimerZh } from "@/lib/content";
 import { LanguageToggle, t, useLanguage } from "../language";
 import { getAccountId } from "../account";
 
-type Msg = { role: "user" | "assistant"; text: string };
+type Msg = { role: "user" | "assistant"; text: string; locked?: boolean };
 type WebSource = { name: string; source: string; url: string; year?: string };
 
 const SUGGESTIONS = [
@@ -57,8 +57,8 @@ export default function AskPage() {
       const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, smartSearch, deepThink, language: lang, languageName, accountId: getAccountId(), history: msgs.slice(-8).map((m) => ({ role: m.role, content: m.text })) }) });
       const data = await res.json();
       setWebSources(Array.isArray(data.webSources) ? data.webSources : []);
+      if (data.answer) setMsgs((m) => [...m, { role: "assistant", text: data.answer, locked: data.locked === true }]);
       if (data.demo) setNote(data.message);
-      else if (data.answer) setMsgs((m) => [...m, { role: "assistant", text: data.answer }]);
       else setNote(data.error || a.genericError[uiLang]);
       if (typeof data.remaining === "number") setNote((n) => `${n} ${a.remaining[uiLang](data.remaining)}`.trim());
       if (data.credits?.deducted) setNote((n) => `${n} ${uiLang === "zh" ? `已扣 ${data.credits.deducted} 积分，余额 ${data.credits.balance}。` : `Used ${data.credits.deducted} credits, balance ${data.credits.balance}.`}`.trim());
@@ -138,7 +138,16 @@ export default function AskPage() {
                 ) : (
                   <div key={i} className="flex gap-3">
                     <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4d6bfe]/15 text-base">🌿</div>
-                    <div className="min-w-0 whitespace-pre-wrap pt-1 text-[15px] leading-relaxed text-white/90">{m.text}</div>
+                    <div className="min-w-0 flex-1 pt-1">
+                      <div className="whitespace-pre-wrap text-[15px] leading-relaxed text-white/90">{m.text}</div>
+                      {m.locked && (
+                        <div className="mt-3 rounded-2xl border border-[#4d6bfe]/40 bg-[#4d6bfe]/10 px-4 py-3">
+                          <p className="text-sm font-semibold text-white/90">🔒 {uiLang === "zh" ? "完整详细科普答案已锁定" : "Full detailed educational answer locked"}</p>
+                          <p className="mt-1 text-xs leading-relaxed text-white/55">{uiLang === "zh" ? "按次付费解锁，无月卡、无订阅、无自动续费。锁定的是详细科普内容，不是医疗建议。" : "Unlock pay-per-use — no monthly plan, subscription or auto-renewal. What is locked is detailed educational content, not medical advice."}</p>
+                          <Link href="/pricing" className="mt-2.5 inline-block rounded-full bg-[#4d6bfe] px-4 py-2 text-sm font-semibold text-white">{uiLang === "zh" ? "解锁完整答案" : "Unlock full answer"}</Link>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )
               ))}

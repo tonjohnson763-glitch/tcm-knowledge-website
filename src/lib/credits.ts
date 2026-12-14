@@ -8,16 +8,21 @@
 // are stored in Cloudflare D1 (credit_accounts / credit_ledger /
 // redemption_codes). Redemption codes are stored only as SHA-256 hashes.
 
-export const FREE_DAILY_QUESTIONS = 5;
+export const FREE_DAILY_QUESTIONS = 1; // 1 free preview answer per day; full answers unlock with credits
 export const CREDIT_COST_STANDARD = 1; // 1 credit = 1 standard question
 export const CREDIT_COST_DEEP_THINK = 3;
 
+// Pay-per-use only: no monthly plan, no subscription, no auto-renewal.
+// Free = 1 preview answer/day; each full answer is paid per use in credits.
 export const PLANS = [
   { id: "free", priceUsd: 0, period: "forever", credits: 0, dailyFree: FREE_DAILY_QUESTIONS },
-  { id: "pro", priceUsd: 6.99, period: "month", credits: 300, dailyFree: FREE_DAILY_QUESTIONS },
 ] as const;
 
+// Single full answer, paid per use (example pricing).
+export const SINGLE_ANSWER = { credits: CREDIT_COST_STANDARD, priceUsd: 0.99 } as const;
+
 export const CREDIT_PACKS = [
+  { id: "mini", credits: 10, priceUsd: 1.99 },
   { id: "starter", credits: 100, priceUsd: 4.99 },
   { id: "value", credits: 300, priceUsd: 11.99 },
   { id: "large", credits: 1000, priceUsd: 29.99 },
