@@ -1,5 +1,6 @@
 import kb from "./knowledge.json";
 import pending from "./pending-updates.json";
+import { DOMESTIC_REFERENCES } from "./web-search";
 
 // "Herb skill" module: the Agent's TCM knowledge packaged as a versioned
 // skill that auto-checks licensed public sources daily (GitHub Actions) and
@@ -7,7 +8,7 @@ import pending from "./pending-updates.json";
 export const herbSkill = {
   id: "tcm-herb-knowledge",
   name: "TCM Herb Knowledge 中药知识技能",
-  version: "1.1.0",
+  version: "1.2.0",
   entries: (kb as { entries: unknown[] }).entries.length,
   generated: (kb as { generated?: string }).generated || "unknown",
   updateFrequency: "daily",
@@ -24,4 +25,12 @@ export const herbSkill = {
     { name: "PubMed (NCBI)", url: "https://pubmed.ncbi.nlm.nih.gov", what: "Live literature search fallback (smart search)" },
     { name: "百度百科 Baidu Baike", url: "https://baike.baidu.com", what: "External reference link only — Baidu has no free public database API and Baike content is copyrighted, so nothing is scraped or bulk-copied into the knowledge base. Real Baidu search integration needs a 千帆/文心 API key (BAIDU_SEARCH_API_KEY, not yet provided)." },
   ],
+  // Domestic authoritative TCM sites Jordan asked to reference for live
+  // updates. No free public API; external reference links only, homepage
+  // reachability monitored by the daily check. Nothing is scraped/copied.
+  domesticSources: DOMESTIC_REFERENCES.map((s) => ({
+    name: `${s.name} ${s.nameEn}`,
+    url: s.url,
+    what: s.what,
+  })),
 };

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { retrieve, formatContext } from "@/lib/retrieval";
-import { webSearch, formatWebContext, baiduReference } from "@/lib/web-search";
+import { webSearch, formatWebContext, baiduReference, domesticReferences } from "@/lib/web-search";
 
 export const dynamic = "force-dynamic";
 
@@ -59,7 +59,8 @@ export async function POST(req: NextRequest) {
 
   const webHits = smartSearch ? await webSearch(question) : [];
   const baiduRef = smartSearch ? baiduReference(question) : null;
-  const webSources = [...webHits, ...(baiduRef ? [baiduRef] : [])].map((h) => ({ name: h.title, source: h.source, url: h.url, year: h.year }));
+  const domesticRefs = smartSearch ? domesticReferences(question) : [];
+  const webSources = [...webHits, ...(baiduRef ? [baiduRef] : []), ...domesticRefs].map((h) => ({ name: h.title, source: h.source, url: h.url, year: h.year }));
 
   const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!apiKey) {

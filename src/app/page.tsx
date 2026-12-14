@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { categories } from "@/lib/content";
+import NoticeBar from "./notice-bar";
 
 export default function Home() {
   return (
     <div>
+      <NoticeBar />
       <section className="rounded-2xl bg-[#2e4228] px-5 py-8 text-[#f7f3ea]">
         <h1 className="text-3xl font-bold leading-tight">Meet HerbMind — a Personal AI Agent for Traditional Chinese Medicine</h1>
         <p className="mt-3 text-sm leading-relaxed opacity-90">
-          HerbMind is a personal AI agent with its own curated TCM knowledge base (955 entries from
+          HerbMind is a personal AI agent with its own curated TCM knowledge base (3,010 entries from
           licensed open datasets and classical texts), retrieval-augmented answers with cited sources,
           and conversation memory. The underlying language model is just the engine — the knowledge
           and the agent experience are the product. Educational only: no diagnosis, no prescriptions.

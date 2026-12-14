@@ -44,9 +44,14 @@ enforcement before charging users.
 
 ## Smart search & daily herb-skill updates
 - Chat smart-search toggle queries Europe PMC / PubMed live (fixed hosts, cited as [W1]...)
-  and adds a 百度百科 external reference link. Baidu has no free public database API and
-  Baike content is copyrighted: it is never scraped or bulk-copied. A real Baidu
+  and adds external reference links to 百度百科 and domestic authoritative TCM sites
+  （国家中医药管理局 natcm.gov.cn / 中国中医药网 cntcm.com.cn / 国家药监局 nmpa.gov.cn /
+  中药材天地网 zyctd.com). None has a free public API and their content is copyrighted:
+  never scraped or bulk-copied, anti-bot measures never bypassed. A real Baidu
   千帆/文心 search integration needs `BAIDU_SEARCH_API_KEY` (optional, not yet provided).
+  The daily check only monitors those homepages' reachability.
+- Homepage update notices live in `src/lib/notices.json` (prepend new bilingual items);
+  visitors can dismiss them (remembered per latest notice id).
 - `scripts/update-knowledge.mjs` checks the license-verified upstream datasets and Wikisource classical texts;
   `.github/workflows/update-knowledge.yml` runs it **daily** and opens a pending-review PR
   when upstream changes. Live knowledge never updates without human review/merge.

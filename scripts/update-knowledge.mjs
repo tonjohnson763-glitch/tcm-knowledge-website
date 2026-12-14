@@ -26,6 +26,14 @@ const SOURCES = [
 ];
 // Public-domain classical texts transcribed on Wikisource (CC BY-SA).
 const WIKISOURCE_PAGES = ["黃帝內經", "難經", "食療本草", "傷寒論", "金匱要略", "針灸甲乙經", "本草綱目"];
+// Domestic authoritative TCM reference sites: no free public API, content is
+// never scraped/copied. Daily check only monitors homepage reachability.
+const DOMESTIC_SITES = [
+  { name: "国家中医药管理局", url: "https://www.natcm.gov.cn" },
+  { name: "中国中医药网", url: "https://www.cntcm.com.cn" },
+  { name: "国家药品监督管理局", url: "https://www.nmpa.gov.cn" },
+  { name: "中药材天地网", url: "https://www.zyctd.com" },
+];
 
 const statePath = join(root, "data/knowledge-state.json");
 const state = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : {};
@@ -84,11 +92,27 @@ try {
   items.push({ repo: "wikisource", license: "Public domain / CC BY-SA", type: "check-failed", note: String(err.message || err) });
 }
 
+const domesticStatus = [];
+for (const site of DOMESTIC_SITES) {
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    const res = await fetch(site.url, {
+      method: "HEAD", redirect: "follow", signal: ctrl.signal,
+      headers: { "User-Agent": "HerbMind-knowledge-updater (reachability check only)" },
+    }).finally(() => clearTimeout(timer));
+    domesticStatus.push({ ...site, reachable: res.status < 500, status: res.status });
+  } catch (err) {
+    domesticStatus.push({ ...site, reachable: false, status: 0, error: String(err.message || err).slice(0, 120) });
+  }
+}
+
 const checkedAt = new Date().toISOString();
 const pending = items.filter((i) => i.type === "upstream-change");
 writeFileSync(join(root, "src/lib/pending-updates.json"), JSON.stringify({
   checkedAt,
   pendingCount: pending.length,
+  domesticStatus,
   items,
   note: "Pending human review. Nothing here is live. Review docs/pending-updates.md, then merge approved entries into src/lib/knowledge.json manually.",
 }, null, 2) + "\n");
@@ -103,6 +127,9 @@ const md = [
     ? pending.map((i) => `- **${i.repo}** (${i.license}) — ${i.type}\n  - Latest: ${i.sha?.slice(0, 12) || "?"} ${i.date || ""} ${i.message || ""}\n  - ${i.url || ""}\n  - ${i.note}`).join("\n")
     : "No upstream changes since last check.",
   "",
+  "## Domestic TCM reference sites (reachability only, content never copied)",
+  ...domesticStatus.map((s) => `- ${s.name} ${s.url} — ${s.reachable ? `reachable (HTTP ${s.status})` : `unreachable${s.error ? `: ${s.error}` : ` (HTTP ${s.status})`}`}`),
+  "",
   "## Review checklist (human)",
   "1. Open the upstream diff; confirm the license is unchanged.",
   "2. Re-extract entries; drop dosages, prescriptions and diagnosis content.",
@@ -112,5 +139,5 @@ const md = [
 ].join("\n");
 writeFileSync(join(root, "docs/pending-updates.md"), md);
 
-console.log(`Checked ${SOURCES.length + WIKISOURCE_PAGES.length} sources at ${checkedAt}; pending=${pending.length}`);
+console.log(`Checked ${SOURCES.length + WIKISOURCE_PAGES.length} sources + ${DOMESTIC_SITES.length} domestic reference sites (${domesticStatus.filter((s) => s.reachable).length} reachable) at ${checkedAt}; pending=${pending.length}`);
 console.log(`CHANGED=${pending.length ? 1 : 0}`);

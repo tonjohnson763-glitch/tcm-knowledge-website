@@ -46,6 +46,7 @@ CC-BY-SA-4.0 note: Acu361-derived entries remain under CC-BY-SA-4.0 terms.
 | HeTaobaba123/tcm-arabic-dataset- | NOASSERTION | License unclear |
 | Ni Haixia teaching-material repos （倪海厦人纪 etc.) | none / various | Copyrighted modern teaching material, not public domain |
 | Modern textbooks, 《中国药典》 pharmacopoeia, Baidu Baike | copyrighted | Never copied; Baike is external-link only |
+| 国家中医药管理局 natcm.gov.cn, 中国中医药网 cntcm.com.cn, 国家药监局 nmpa.gov.cn, 中药材天地网 zyctd.com | no free public API, copyrighted/official content | External reference links only for live updates; never scraped/copied, anti-bot never bypassed; daily check monitors homepage reachability only |
 
 ## Retrieval method
 Keyword scoring over name/pinyin/Latin/Chinese/summary fields, top 5 hits injected

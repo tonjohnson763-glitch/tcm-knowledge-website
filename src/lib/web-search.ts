@@ -105,6 +105,32 @@ export function formatWebContext(hits: WebHit[]): string {
 // Baidu Baike search for the user's own reading, clearly labelled as not
 // fetched. A real Baidu integration (千帆 / 文心 web-search API) needs a
 // BAIDU_SEARCH_API_KEY from Jordan; until then it is not connected.
+// Domestic authoritative TCM reference sites (国内中药参考来源):
+// None of these offers a free public API, and their content is copyrighted /
+// official-publication material, so — same boundary as Baidu — we do NOT
+// scrape, copy or bulk-import their content, and never bypass anti-bot
+// measures. With smart search on we surface external reference links to
+// their homepages for the user's own reading, clearly labelled as not
+// fetched. The daily check script only monitors homepage reachability.
+export const DOMESTIC_REFERENCES = [
+  { name: "国家中医药管理局", nameEn: "National Administration of Traditional Chinese Medicine", url: "https://www.natcm.gov.cn", what: "Official TCM policy, standards and announcements (external reference link only, content not fetched or copied)" },
+  { name: "中国中医药网", nameEn: "China TCM Network （中国中医药报）", url: "https://www.cntcm.com.cn", what: "TCM news, policy and industry updates (external reference link only, content not fetched or copied)" },
+  { name: "国家药品监督管理局", nameEn: "National Medical Products Administration", url: "https://www.nmpa.gov.cn", what: "Drug / herbal medicine regulation, approvals and safety notices (external reference link only, content not fetched or copied)" },
+  { name: "中药材天地网", nameEn: "Zhongyaocai Tiandi Wang (herbal materials market)", url: "https://www.zyctd.com", what: "Herbal materials market prices and trade information (external reference link only, content not fetched or copied)" },
+];
+
+export function domesticReferences(question: string): WebHit[] {
+  const q = cleanQuery(question);
+  if (q.length < 2) return [];
+  return DOMESTIC_REFERENCES.map((s) => ({
+    title: `${s.name}（参考「${q}」）`,
+    source: `${s.name} ${s.nameEn} — ${s.what}`,
+    year: "",
+    url: s.url,
+    snippet: "",
+  }));
+}
+
 export function baiduReference(question: string): WebHit | null {
   const q = cleanQuery(question);
   if (q.length < 2) return null;

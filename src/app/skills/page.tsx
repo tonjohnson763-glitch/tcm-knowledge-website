@@ -15,7 +15,10 @@ export default async function SkillsPage() {
       <p className="mt-2 text-sm text-[#5a6650]">
         HerbMind learns from licensed public sources. An automated check runs <strong>daily</strong> and stages
         any new or changed entries in a pending-review queue (Cloudflare D1) — nothing goes live without human approval. Each day the Agent also extracts structured entries on a rotating herb topic from Europe PMC / PubMed into the same pending queue.
-        The chat can also search live biomedical literature (Europe PMC / PubMed) with sources cited.
+        The chat can also search live biomedical literature (Europe PMC / PubMed) with sources cited, and
+        surfaces domestic authoritative TCM reference sites （国家中医药管理局 / 中国中医药网 / 国家药监局 / 中药材天地网）
+        as external links for live updates — those sites have no free public API, so their content is never
+        scraped or copied; the daily check only monitors homepage reachability.
       </p>
 
       <section className="mt-5 rounded-2xl border border-[#d8cfb8] bg-white/80 p-4">
@@ -47,6 +50,17 @@ export default async function SkillsPage() {
       <ul className="mt-2 space-y-2 text-sm">
         {s.webSources.map((src) => (
           <li key={src.name} className="rounded-xl border border-[#d8cfb8] bg-white/70 px-3 py-2">
+            <a className="font-semibold text-[#b5533c] underline" href={src.url} target="_blank" rel="noreferrer">{src.name}</a>
+            <span className="text-[#5a6650]"> — {src.what}</span>
+          </li>
+        ))}
+      </ul>
+
+      <h2 className="mt-6 font-bold">Domestic TCM reference sources 国内中药参考来源</h2>
+      <p className="mt-1 text-xs text-[#5a6650]">External reference links only — no free public API, content not fetched or copied. Homepage reachability is monitored by the daily check.</p>
+      <ul className="mt-2 space-y-2 text-sm">
+        {s.domesticSources.map((src) => (
+          <li key={src.url} className="rounded-xl border border-[#d8cfb8] bg-white/70 px-3 py-2">
             <a className="font-semibold text-[#b5533c] underline" href={src.url} target="_blank" rel="noreferrer">{src.name}</a>
             <span className="text-[#5a6650]"> — {src.what}</span>
           </li>
