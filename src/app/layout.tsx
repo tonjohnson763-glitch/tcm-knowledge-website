@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <LanguageProvider>
           <SiteHeader />
-          <main className="mx-auto w-full max-w-[1100px] flex-1 px-4 py-6 sm:px-6 md:py-8 lg:px-8">{children}</main>
+          <main className="mx-auto w-full max-w-[1100px] flex-1 px-4 py-4 sm:px-6 md:py-6 lg:px-8">{children}</main>
           <SiteFooter />
         </LanguageProvider>
       </body>

@@ -58,26 +58,26 @@ export default function NoticeBar() {
   const shown = expanded ? notices : [latest];
 
   return (
-    <section aria-label={t.notice.heading[lang]} className="mb-4 rounded-2xl border border-[#d8cfb8] bg-[#fff8e6] px-4 py-3 text-[#22301f]">
+    <section aria-label={t.notice.heading[lang]} className="mb-4 rounded-2xl border border-[#d8cfb8] bg-[#FCFAF5] px-4 py-3.5 text-[#243823] md:px-[18px] md:py-4">
       <div className="flex items-start justify-between gap-3">
         <h2 className="text-sm font-bold">{t.notice.heading[lang]}</h2>
         <button
           type="button"
           onClick={dismiss}
           aria-label={t.notice.dismiss[lang]}
-          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-[#d8cfb8] bg-white/70 text-sm font-semibold text-[#5a6650]"
+          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-[#d8cfb8] bg-white/70 text-sm font-semibold text-[#6B705F]"
         >
           ✕
         </button>
       </div>
-      <ul className="mt-2 space-y-2">
+      <ul className="mt-1.5 space-y-2">
         {shown.map((n) => (
           <li key={n.id} className="text-sm leading-relaxed">
             <span className="font-semibold">{n.date}</span>
             <span className="font-semibold"> · {lang === "zh" ? n.titleZh : n.titleEn}</span>
-            <div className={`text-[#5a6650] ${expanded ? "" : "line-clamp-2 md:line-clamp-none"}`}>{lang === "zh" ? n.bodyZh : n.bodyEn}</div>
+            <div className={`mt-1.5 text-[#6B705F] ${expanded ? "" : "line-clamp-2 md:line-clamp-none"}`}>{lang === "zh" ? n.bodyZh : n.bodyEn}</div>
             {n.sourceUrl && (
-              <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#b5533c] underline">
+              <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#B75B45] underline">
                 {lang === "zh" ? n.sourceZh ?? "查看来源" : n.sourceEn ?? "Source"}
               </a>
             )}
@@ -87,7 +87,7 @@ export default function NoticeBar() {
       <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-[#b5533c] underline"
+          className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-[#B75B45] underline"
         >
           {expanded ? t.notice.showLess[lang] : notices.length > 1 ? t.notice.viewAll[lang](notices.length) : lang === "zh" ? "展开" : "Show more"}
       </button>

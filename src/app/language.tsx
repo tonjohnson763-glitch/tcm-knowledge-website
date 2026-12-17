@@ -135,7 +135,7 @@ export function LanguageToggle({ dark = false }: { dark?: boolean }) {
       aria-label="Language 语言"
       className={dark
         ? "min-h-11 max-w-[8.5rem] rounded-full border border-white/20 bg-[#1c1c1e] px-2.5 text-sm font-semibold text-white/85 sm:max-w-[9.5rem]"
-        : "min-h-11 max-w-[8.5rem] rounded-full border border-white/30 bg-[#22301f] px-2.5 text-sm font-semibold text-[#f7f3ea] sm:max-w-[9.5rem]"}
+        : "h-9 max-w-[8.5rem] rounded-full border border-white/30 bg-[#243823] px-2.5 text-sm font-semibold text-[#F6F1E4] sm:h-11 sm:max-w-[9.5rem]"}
     >
       {LANGUAGES.map((l) => (
         <option key={l.code} value={l.code}>{l.native}</option>
