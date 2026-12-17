@@ -65,7 +65,7 @@ export default function NoticeBar() {
           type="button"
           onClick={dismiss}
           aria-label={t.notice.dismiss[lang]}
-          className="shrink-0 rounded-full border border-[#d8cfb8] bg-white/70 px-2 py-0.5 text-xs font-semibold text-[#5a6650]"
+          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-[#d8cfb8] bg-white/70 text-sm font-semibold text-[#5a6650]"
         >
           ✕
         </button>
@@ -75,24 +75,22 @@ export default function NoticeBar() {
           <li key={n.id} className="text-sm leading-relaxed">
             <span className="font-semibold">{n.date}</span>
             <span className="font-semibold"> · {lang === "zh" ? n.titleZh : n.titleEn}</span>
-            <div className="text-[#5a6650]">{lang === "zh" ? n.bodyZh : n.bodyEn}</div>
+            <div className={`text-[#5a6650] ${expanded ? "" : "line-clamp-2 md:line-clamp-none"}`}>{lang === "zh" ? n.bodyZh : n.bodyEn}</div>
             {n.sourceUrl && (
-              <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#b5533c] underline">
+              <a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#b5533c] underline">
                 {lang === "zh" ? n.sourceZh ?? "查看来源" : n.sourceEn ?? "Source"}
               </a>
             )}
           </li>
         ))}
       </ul>
-      {notices.length > 1 && (
-        <button
+      <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="mt-2 text-xs font-semibold text-[#b5533c] underline"
+          className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-[#b5533c] underline"
         >
-          {expanded ? t.notice.showLess[lang] : t.notice.viewAll[lang](notices.length)}
-        </button>
-      )}
+          {expanded ? t.notice.showLess[lang] : notices.length > 1 ? t.notice.viewAll[lang](notices.length) : lang === "zh" ? "展开" : "Show more"}
+      </button>
     </section>
   );
 }

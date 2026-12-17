@@ -134,8 +134,8 @@ export function LanguageToggle({ dark = false }: { dark?: boolean }) {
       onChange={(e) => setLang(e.target.value)}
       aria-label="Language 语言"
       className={dark
-        ? "max-w-[9.5rem] rounded-full border border-white/20 bg-[#1c1c1e] px-2.5 py-1 text-xs font-semibold text-white/85"
-        : "max-w-[9.5rem] rounded-full border border-white/30 bg-[#22301f] px-2.5 py-1 text-xs font-semibold text-[#f7f3ea]"}
+        ? "min-h-11 max-w-[8.5rem] rounded-full border border-white/20 bg-[#1c1c1e] px-2.5 text-sm font-semibold text-white/85 sm:max-w-[9.5rem]"
+        : "min-h-11 max-w-[8.5rem] rounded-full border border-white/30 bg-[#22301f] px-2.5 text-sm font-semibold text-[#f7f3ea] sm:max-w-[9.5rem]"}
     >
       {LANGUAGES.map((l) => (
         <option key={l.code} value={l.code}>{l.native}</option>

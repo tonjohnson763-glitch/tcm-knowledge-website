@@ -49,8 +49,8 @@ export default function PricingPage() {
   }
 
   const free = PLANS[0];
-  const card = "rounded-2xl border border-[#d8cfb8] bg-white/70 p-5 shadow-sm";
-  const soonBtn = "mt-4 w-full cursor-not-allowed rounded-full bg-[#8a7a52]/40 px-4 py-2 text-sm font-semibold text-white";
+  const card = "flex flex-col rounded-2xl border border-[#d8cfb8] bg-white/70 p-5 shadow-sm";
+  const soonBtn = "mt-auto min-h-11 w-full cursor-not-allowed rounded-full bg-[#8a7a52]/40 px-4 text-sm font-semibold text-white";
 
   return (
     <div>
@@ -60,7 +60,7 @@ export default function PricingPage() {
           ? `免费版每天 ${FREE_DAILY_QUESTIONS} 次预览答案（要点+方案框架）。完整答案按次付费解锁：普通完整答案 ${CREDIT_COST_STANDARD} 积分/次，深度思考完整答案 ${CREDIT_COST_DEEP_THINK} 积分/次。无月卡、无订阅、无自动续费，用多少付多少。`
           : `Free: ${FREE_DAILY_QUESTIONS} preview answer a day (key points + outline). Full answers are pay-per-use: ${CREDIT_COST_STANDARD} credit per standard full answer, ${CREDIT_COST_DEEP_THINK} for deep think. No monthly plan, no subscription, no auto-renewal — pay only for what you use.`}
       </p>
-      <p className="mt-2 inline-block rounded-full bg-[#b5533c]/10 px-3 py-1 text-xs font-semibold text-[#b5533c]">
+      <p className="mt-2 inline-flex min-h-11 items-center rounded-full bg-[#b5533c]/10 px-4 text-sm font-semibold text-[#b5533c]">
         {zh ? "支付即将开通（Coming soon）——现在不收钱" : "Payments coming soon — nothing is charged yet"}
       </p>
       {balance !== null && (
@@ -69,25 +69,25 @@ export default function PricingPage() {
         </p>
       )}
 
-      <section className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className={card}>
+      <section className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className={`${card} order-2 md:order-1`}>
           <h2 className="text-lg font-bold text-[#22301f]">{zh ? "免费版" : "Free"}</h2>
           <p className="mt-1 text-3xl font-bold text-[#22301f]">$0</p>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#5a6650]">
+          <ul className="mb-4 mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#5a6650]">
             <li>{zh ? `每天 ${free.dailyFree} 次预览答案（要点+方案框架+来源）` : `${free.dailyFree} preview answer per day (key points, outline & sources)`}</li>
             <li>{zh ? "3,010 条知识库 + 来源引用" : "3,010-entry knowledge base with citations"}</li>
             <li>{zh ? "智能搜索联网文献" : "Smart-search live literature"}</li>
             <li>{zh ? "全球语言切换" : "World-language switching"}</li>
           </ul>
-          <Link href="/ask" className="mt-4 block rounded-full bg-[#2e4228] px-4 py-2 text-center text-sm font-semibold text-[#f7f3ea]">
+          <Link href="/ask" className="mt-auto flex min-h-11 items-center justify-center rounded-full bg-[#2e4228] px-4 text-center text-sm font-semibold text-[#f7f3ea]">
             {zh ? "开始提问" : "Start chatting"}
           </Link>
         </div>
 
-        <div className={`${card} border-[#b5533c]/50`}>
+        <div className={`${card} order-1 border-2 border-[#b5533c]/60 md:order-2`}>
           <h2 className="text-lg font-bold text-[#22301f]">{zh ? "单次完整答案" : "Single full answer"} <span className="text-xs font-semibold text-[#b5533c]">{zh ? "按次付费" : "pay per use"}</span></h2>
           <p className="mt-1 text-3xl font-bold text-[#22301f]">${SINGLE_ANSWER.priceUsd}<span className="text-sm font-normal text-[#5a6650]">{zh ? " /次" : " /answer"}</span></p>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#5a6650]">
+          <ul className="mb-4 mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#5a6650]">
             <li>{zh ? `解锁 1 次完整详细科普答案（${SINGLE_ANSWER.credits} 积分）` : `Unlocks 1 full detailed educational answer (${SINGLE_ANSWER.credits} credit)`}</li>
             <li>{zh ? `深度思考完整答案 ${CREDIT_COST_DEEP_THINK} 积分/次` : `Deep-think full answer: ${CREDIT_COST_DEEP_THINK} credits each`}</li>
             <li>{zh ? "无月卡、无订阅、无自动续费" : "No monthly plan, no subscription, no auto-renewal"}</li>
@@ -97,11 +97,11 @@ export default function PricingPage() {
       </section>
 
       <h2 className="mt-8 text-xl font-bold text-[#22301f]">{zh ? "积分包" : "Credit packs"} <span className="text-xs font-semibold text-[#b5533c]">{zh ? "示例定价 · 支付即将开通" : "example pricing · payments coming soon"}</span></h2>
-      <section className="mt-3 grid gap-4 sm:grid-cols-3">
+      <section className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CREDIT_PACKS.map((p) => (
           <div key={p.id} className={card}>
             <p className="text-2xl font-bold text-[#22301f]">{p.credits} {zh ? "积分" : "credits"}</p>
-            <p className="mt-1 text-sm text-[#5a6650]">${p.priceUsd} · ${(p.priceUsd / p.credits).toFixed(2)}/{zh ? "积分" : "credit"}</p>
+            <p className="mb-4 mt-1 text-sm text-[#5a6650]">${p.priceUsd} · ${(p.priceUsd / p.credits).toFixed(2)}/{zh ? "积分" : "credit"}</p>
             <button disabled className={soonBtn}>{zh ? "支付即将开通" : "Coming soon"}</button>
           </div>
         ))}
@@ -112,14 +112,14 @@ export default function PricingPage() {
         <p className="mt-1 text-sm text-[#5a6650]">
           {zh ? "有兑换码？输入后积分立即到账（一次性，兑换后失效）。" : "Have a code? Credits are added instantly. Codes are one-time use."}
         </p>
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
           <input
             value={code}
             onChange={(e) => setCode(e.target.value)}
             placeholder="HM-XXXX-XXXX-XXXX-XXXX"
-            className="min-w-0 flex-1 rounded-full border border-[#d8cfb8] bg-white px-4 py-2 text-sm uppercase text-[#22301f]"
+            className="min-h-11 min-w-0 flex-1 rounded-full border border-[#d8cfb8] bg-white px-4 text-base uppercase text-[#22301f]"
           />
-          <button onClick={redeem} disabled={busy} className="rounded-full bg-[#b5533c] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+          <button onClick={redeem} disabled={busy} className="min-h-11 shrink-0 rounded-full bg-[#b5533c] px-6 text-sm font-semibold text-white disabled:opacity-50">
             {zh ? "兑换" : "Redeem"}
           </button>
         </div>

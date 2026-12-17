@@ -6,4 +6,7 @@
   --color-foreground: var(--foreground);
   --font-sans: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei", serif;
 }
-body { background: var(--background); color: var(--foreground); font-family: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei", serif; }
+html, body { overflow-x: clip; }
+body { background: var(--background); color: var(--foreground); font-family: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei", serif; font-size: 16px; }
+img, video { max-width: 100%; height: auto; }
+input, textarea, select { font-size: 16px; }

@@ -69,18 +69,18 @@ export default function AskPage() {
 
   const capsule = (on: boolean) =>
     on
-      ? "flex items-center gap-1 rounded-full border border-[#4d6bfe]/60 bg-[#4d6bfe]/15 px-3 py-1.5 text-[13px] font-medium text-[#8fb0ff] whitespace-nowrap"
-      : "flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[13px] text-white/70 whitespace-nowrap";
+      ? "flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#4d6bfe]/60 bg-[#4d6bfe]/15 px-3.5 text-sm font-medium text-[#8fb0ff]"
+      : "flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-3.5 text-sm text-white/70";
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-black font-sans text-white">
+    <div className="fixed inset-0 z-50 flex h-dvh flex-col overflow-x-clip bg-black font-sans text-white">
       {/* Top bar */}
-      <header className="flex items-center justify-between px-4 py-3">
-        <button onClick={() => setDrawer(true)} aria-label={a.menu[uiLang]} className="rounded-full p-2 text-white/85 hover:bg-white/10">
+      <header className="flex items-center justify-between gap-2 px-3 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4">
+        <button onClick={() => setDrawer(true)} aria-label={a.menu[uiLang]} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/85 hover:bg-white/10">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
-        <div className="flex items-center gap-2 text-[15px] font-medium text-white/90">HerbMind <span className="hidden text-white/50 sm:inline">{a.brandSub[uiLang]}</span><LanguageToggle dark /></div>
-        <button onClick={newChat} aria-label={a.newChat[uiLang]} className="rounded-full p-2 text-white/85 hover:bg-white/10">
+        <div className="flex min-w-0 items-center gap-2 text-[15px] font-medium text-white/90">HerbMind <span className="hidden text-white/50 sm:inline">{a.brandSub[uiLang]}</span><LanguageToggle dark /></div>
+        <button onClick={newChat} aria-label={a.newChat[uiLang]} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/85 hover:bg-white/10">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
         </button>
       </header>
@@ -92,11 +92,11 @@ export default function AskPage() {
           <aside className="absolute left-0 top-0 flex h-full w-72 max-w-[85vw] flex-col bg-[#171717] p-4">
             <div className="text-lg font-bold">HerbMind</div>
             <p className="mt-1 text-xs text-white/50">{a.drawerSub[uiLang]}</p>
-            <button onClick={newChat} className="mt-5 rounded-full bg-[#4d6bfe] px-4 py-2.5 text-sm font-semibold text-white">＋ {a.newChat[uiLang]}</button>
+            <button onClick={newChat} className="mt-5 min-h-11 rounded-full bg-[#4d6bfe] px-4 text-sm font-semibold text-white">＋ {a.newChat[uiLang]}</button>
             <nav className="mt-6 space-y-1 text-sm">
-              <Link href="/" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">{a.home[uiLang]}</Link>
-              <Link href="/skills" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">{a.skills[uiLang]}</Link>
-              <Link href="/pricing" className="block rounded-lg px-3 py-2.5 hover:bg-white/10">{uiLang === "zh" ? "💳 定价与积分" : "💳 Pricing & credits"}</Link>
+              <Link href="/" className="flex min-h-11 items-center rounded-lg px-3 hover:bg-white/10">{a.home[uiLang]}</Link>
+              <Link href="/skills" className="flex min-h-11 items-center rounded-lg px-3 hover:bg-white/10">{a.skills[uiLang]}</Link>
+              <Link href="/pricing" className="flex min-h-11 items-center rounded-lg px-3 hover:bg-white/10">{uiLang === "zh" ? "💳 定价与积分" : "💳 Pricing & credits"}</Link>
             </nav>
             {msgs.length > 0 && (
               <div className="mt-6 min-h-0 flex-1 overflow-y-auto">
@@ -112,7 +112,7 @@ export default function AskPage() {
 
       {/* Messages / welcome */}
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-4">
-        <div className="mx-auto w-full max-w-3xl pb-4">
+        <div className="mx-auto w-full max-w-[760px] pb-4">
           {msgs.length === 0 ? (
             <div className="flex flex-col items-center pt-[16vh] text-center">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#4d6bfe]/15 text-3xl">🌿</div>
@@ -121,9 +121,9 @@ export default function AskPage() {
               <div className="mt-8 grid w-full max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {SUGGESTIONS.map((s) => (
                   <button key={s.zh} onClick={() => send(uiLang === "zh" ? s.zh : s.en)} disabled={busy}
-                    className="rounded-2xl border border-white/10 bg-[#1c1c1e] px-4 py-3.5 text-left hover:border-white/25 disabled:opacity-50">
+                    className="min-h-11 rounded-2xl border border-white/10 bg-[#1c1c1e] px-4 py-3.5 text-left hover:border-white/25 disabled:opacity-50">
                     <span className="block text-sm text-white/90">{uiLang === "zh" ? s.zh : s.en}</span>
-                    <span className="mt-0.5 block text-xs text-white/40">{uiLang === "zh" ? s.en : s.zh}</span>
+                    <span className="mt-0.5 block text-sm text-white/40">{uiLang === "zh" ? s.en : s.zh}</span>
                   </button>
                 ))}
               </div>
@@ -133,18 +133,18 @@ export default function AskPage() {
               {msgs.map((m, i) => (
                 m.role === "user" ? (
                   <div key={i} className="flex justify-end">
-                    <div className="max-w-[85%] whitespace-pre-wrap rounded-3xl bg-[#2c2c2e] px-4 py-3 text-[15px] leading-relaxed sm:max-w-[75%]">{m.text}</div>
+                    <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-3xl bg-[#2c2c2e] px-4 py-3 text-base leading-[1.7] sm:max-w-[75%]">{m.text}</div>
                   </div>
                 ) : (
                   <div key={i} className="flex gap-3">
                     <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4d6bfe]/15 text-base">🌿</div>
                     <div className="min-w-0 flex-1 pt-1">
-                      <div className="whitespace-pre-wrap text-[15px] leading-relaxed text-white/90">{m.text}</div>
+                      <div className="whitespace-pre-wrap break-words text-base leading-[1.7] text-white/90">{m.text}</div>
                       {m.locked && (
                         <div className="mt-3 rounded-2xl border border-[#4d6bfe]/40 bg-[#4d6bfe]/10 px-4 py-3">
                           <p className="text-sm font-semibold text-white/90">🔒 {uiLang === "zh" ? "完整详细科普答案已锁定" : "Full detailed educational answer locked"}</p>
                           <p className="mt-1 text-xs leading-relaxed text-white/55">{uiLang === "zh" ? "按次付费解锁，无月卡、无订阅、无自动续费。锁定的是详细科普内容，不是医疗建议。" : "Unlock pay-per-use — no monthly plan, subscription or auto-renewal. What is locked is detailed educational content, not medical advice."}</p>
-                          <Link href="/pricing" className="mt-2.5 inline-block rounded-full bg-[#4d6bfe] px-4 py-2 text-sm font-semibold text-white">{uiLang === "zh" ? "解锁完整答案" : "Unlock full answer"}</Link>
+                          <Link href="/pricing" className="mt-2.5 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#4d6bfe] px-4 text-sm font-semibold text-white sm:w-auto">{uiLang === "zh" ? "解锁完整答案" : "Unlock full answer"}</Link>
                         </div>
                       )}
                     </div>
@@ -162,11 +162,11 @@ export default function AskPage() {
 
           {note && <p className="mx-auto mt-4 max-w-xl rounded-2xl border border-[#b5533c]/40 bg-[#b5533c]/10 px-4 py-3 text-sm leading-relaxed text-[#ffb59f]">{note}</p>}
           {webSources.length > 0 && (
-            <div className="mt-4 rounded-2xl border border-white/10 bg-[#1c1c1e] px-4 py-3 text-xs">
+            <div className="mt-4 rounded-2xl border border-white/10 bg-[#1c1c1e] px-4 py-3 text-sm">
               <p className="font-semibold text-white/60">{a.liveSources[uiLang]}</p>
               <ul className="mt-1.5 space-y-1.5">
                 {webSources.map((w, i) => (
-                  <li key={i} className="leading-relaxed">[W{i + 1}] <a className="text-[#8fb0ff] underline" href={w.url} target="_blank" rel="noreferrer">{w.name}</a> <span className="text-white/40">{w.source}{w.year ? ` · ${w.year}` : ""}</span></li>
+                  <li key={i} className="leading-relaxed">[W{i + 1}] <a className="inline-flex min-h-11 items-center break-all text-[#8fb0ff] underline" href={w.url} target="_blank" rel="noreferrer">{w.name}</a> <span className="text-white/40">{w.source}{w.year ? ` · ${w.year}` : ""}</span></li>
                 ))}
               </ul>
             </div>
@@ -175,8 +175,8 @@ export default function AskPage() {
       </div>
 
       {/* Composer */}
-      <div className="px-3 pb-3 pt-1 sm:px-4">
-        <div className="mx-auto w-full max-w-3xl">
+      <div className="px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-1 sm:px-4">
+        <div className="mx-auto w-full max-w-[760px]">
           <div className="rounded-[28px] border border-white/10 bg-[#1c1c1e] px-4 pb-3 pt-3.5 shadow-lg">
             <textarea
               ref={inputRef}
@@ -186,9 +186,9 @@ export default function AskPage() {
               placeholder={a.placeholder[uiLang]}
               maxLength={500}
               rows={2}
-              className="max-h-36 w-full resize-none bg-transparent text-[15px] leading-relaxed text-white outline-none placeholder:text-white/35"
+              className="max-h-36 w-full resize-none bg-transparent text-base leading-relaxed text-white outline-none placeholder:text-white/35"
             />
-            <div className="mt-1.5 flex items-center gap-2">
+            <div className="mt-1.5 flex items-center gap-2 overflow-x-auto pb-0.5">
               <button onClick={() => setDeepThink((v) => !v)} aria-pressed={deepThink} className={capsule(deepThink)}>
                 {a.deepThink[uiLang]}
               </button>
@@ -197,7 +197,7 @@ export default function AskPage() {
               </button>
               <div className="flex-1" />
               <button onClick={() => send()} disabled={busy || !input.trim()} aria-label={a.send[uiLang]}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4d6bfe] text-white disabled:bg-white/15 disabled:text-white/40">
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#4d6bfe] text-white disabled:bg-white/15 disabled:text-white/40">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
               </button>
             </div>
