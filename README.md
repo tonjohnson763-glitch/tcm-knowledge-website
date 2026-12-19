@@ -1,7 +1,7 @@
 # HerbMind — Personal TCM AI Agent (name is provisional, rename freely)
 
 A personal AI agent for Traditional Chinese Medicine, English-first for an international audience.
-The agent has its own curated knowledge base (3,010 entries, see docs/knowledge-sources.md),
+The agent has its own curated knowledge base (3,029 entries, see docs/knowledge-sources.md),
 retrieval-augmented answers with cited sources, multi-turn conversation with browser-local history,
 plus theory / herbs / formulas / acupoints / wellness articles. DeepSeek is only the underlying
 language-model engine, connected server-side via DEEPSEEK_API_KEY.
