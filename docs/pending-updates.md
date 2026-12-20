@@ -1,13 +1,16 @@
 # Pending knowledge updates (auto-generated, daily check)
 
-Checked: 2026-12-14T10:22:34.114Z
+Checked: 2026-12-20T02:56:12.693Z
 
-No upstream changes since last check.
+- **wikisource:本草綱目** (Public domain / CC BY-SA) — upstream-change
+  - Latest: 14228080 2026-12-19T19:06:38Z 
+  - https://zh.wikisource.org/wiki/%E6%9C%AC%E8%8D%89%E7%B6%B1%E7%9B%AE
+  - Wikisource transcription changed. Review diff, re-extract entries, strip dosages, then merge manually.
 
 ## Domestic TCM reference sites (reachability only, content never copied)
-- 国家中医药管理局 https://www.natcm.gov.cn — unreachable: This operation was aborted
+- 国家中医药管理局 https://www.natcm.gov.cn — unreachable: fetch failed
 - 中国中医药网 https://www.cntcm.com.cn — reachable (HTTP 200)
-- 国家药品监督管理局 https://www.nmpa.gov.cn — unreachable: This operation was aborted
+- 国家药品监督管理局 https://www.nmpa.gov.cn — reachable (HTTP 412)
 - 中药材天地网 https://www.zyctd.com — unreachable: fetch failed
 
 ## Review checklist (human)
