@@ -75,7 +75,7 @@ export default function PricingPage() {
           <p className="mt-1 text-3xl font-bold text-[#22301f]">$0</p>
           <ul className="mb-4 mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#5a6650]">
             <li>{zh ? `每天 ${free.dailyFree} 次预览答案（要点+方案框架+来源）` : `${free.dailyFree} preview answer per day (key points, outline & sources)`}</li>
-            <li>{zh ? "3,029 条知识库 + 来源引用" : "3,029-entry knowledge base with citations"}</li>
+            <li>{zh ? "3,036 条知识库 + 来源引用" : "3,036-entry knowledge base with citations"}</li>
             <li>{zh ? "智能搜索联网文献" : "Smart-search live literature"}</li>
             <li>{zh ? "全球语言切换" : "World-language switching"}</li>
           </ul>

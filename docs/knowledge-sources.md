@@ -3,7 +3,7 @@
 Searched GitHub API 2026-12-13 for TCM datasets (traditional chinese medicine dataset,
 TCM herb dataset, acupoint dataset, 中药/中医知识库). Only repositories with a clear
 redistribution license were adopted. Entries are stored in `src/lib/knowledge.json`
-(3,029 entries) and retrieved by keyword matching in `src/lib/retrieval.ts` (no vector DB).
+(3,036 entries) and retrieved by keyword matching in `src/lib/retrieval.ts` (no vector DB).
 
 Round 2 (2026-12-14): screened Chinese open TCM knowledge (Awesome-TCM-LLM index,
 OpenTCM, TCM-MKG, cMeKG, herbnet, SymMap, classical texts). The only large
