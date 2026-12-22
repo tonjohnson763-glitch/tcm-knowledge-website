@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { disclaimerEn, disclaimerZh } from "@/lib/content";
+import { KB_ENTRIES_LABEL, disclaimerEn, disclaimerZh } from "@/lib/content";
 import { LanguageToggle, t, useLanguage } from "../language";
 import { getAccountId } from "../account";
 
@@ -91,7 +91,7 @@ export default function AskPage() {
           <div className="absolute inset-0 bg-black/60" onClick={() => setDrawer(false)} />
           <aside className="absolute left-0 top-0 flex h-full w-72 max-w-[85vw] flex-col bg-[#171717] p-4">
             <div className="text-lg font-bold">HerbMind</div>
-            <p className="mt-1 text-xs text-white/50">{a.drawerSub[uiLang]}</p>
+            <p className="mt-1 text-xs text-white/50">{a.drawerSub[uiLang](KB_ENTRIES_LABEL)}</p>
             <button onClick={newChat} className="mt-5 min-h-11 rounded-full bg-[#4d6bfe] px-4 text-sm font-semibold text-white">＋ {a.newChat[uiLang]}</button>
             <nav className="mt-6 space-y-1 text-sm">
               <Link href="/" className="flex min-h-11 items-center rounded-lg px-3 hover:bg-white/10">{a.home[uiLang]}</Link>
@@ -118,6 +118,7 @@ export default function AskPage() {
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#4d6bfe]/15 text-3xl">🌿</div>
               <h1 className="mt-5 text-[26px] font-semibold">{a.welcome[uiLang]}</h1>
 <p className="mt-2 max-w-md text-sm leading-relaxed text-white/50">{a.welcomeSub[uiLang]}</p>
+              <p className="mt-3 max-w-md rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-xs leading-relaxed text-white/60">{uiLang === "zh" ? "每天 1 次免费预览（要点+框架+来源）。安全与急症提示永远免费展示，不会被锁定。当前为演示模式，不扣费。回答会标注来源与证据类型，待审核内容不会进入回答。" : "1 free preview a day (key points, outline & sources). Safety and emergency guidance is always shown free — never locked. Demo mode: nothing is charged. Answers label sources and evidence type; pending-review content never enters answers."}</p>
               <div className="mt-8 grid w-full max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {SUGGESTIONS.map((s) => (
                   <button key={s.zh} onClick={() => send(uiLang === "zh" ? s.zh : s.en)} disabled={busy}
@@ -143,7 +144,7 @@ export default function AskPage() {
                       {m.locked && (
                         <div className="mt-3 rounded-2xl border border-[#4d6bfe]/40 bg-[#4d6bfe]/10 px-4 py-3">
                           <p className="text-sm font-semibold text-white/90">🔒 {uiLang === "zh" ? "完整详细科普答案已锁定" : "Full detailed educational answer locked"}</p>
-                          <p className="mt-1 text-xs leading-relaxed text-white/55">{uiLang === "zh" ? "按次付费解锁，无月卡、无订阅、无自动续费。锁定的是详细科普内容，不是医疗建议。" : "Unlock pay-per-use — no monthly plan, subscription or auto-renewal. What is locked is detailed educational content, not medical advice."}</p>
+                          <p className="mt-1 text-xs leading-relaxed text-white/55">{uiLang === "zh" ? "按次付费解锁，无月卡、无订阅、无自动续费。锁定的是详细科普内容；安全与急症提示始终免费。" : "Unlock pay-per-use — no monthly plan, subscription or auto-renewal. Only detailed educational content is locked; safety and emergency guidance stays free."}</p>
                           <Link href="/pricing" className="mt-2.5 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#4d6bfe] px-4 text-sm font-semibold text-white sm:w-auto">{uiLang === "zh" ? "解锁完整答案" : "Unlock full answer"}</Link>
                         </div>
                       )}
@@ -163,7 +164,7 @@ export default function AskPage() {
           {note && <p className="mx-auto mt-4 max-w-xl rounded-2xl border border-[#b5533c]/40 bg-[#b5533c]/10 px-4 py-3 text-sm leading-relaxed text-[#ffb59f]">{note}</p>}
           {webSources.length > 0 && (
             <div className="mt-4 rounded-2xl border border-white/10 bg-[#1c1c1e] px-4 py-3 text-sm">
-              <p className="font-semibold text-white/60">{a.liveSources[uiLang]}</p>
+              <p className="font-semibold text-white/60">{a.liveSources[uiLang]} <span className="ml-1 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-normal">{uiLang === "zh" ? "证据：联网文献" : "Evidence: live literature"}</span></p>
               <ul className="mt-1.5 space-y-1.5">
                 {webSources.map((w, i) => (
                   <li key={i} className="leading-relaxed">[W{i + 1}] <a className="inline-flex min-h-11 items-center break-all text-[#8fb0ff] underline" href={w.url} target="_blank" rel="noreferrer">{w.name}</a> <span className="text-white/40">{w.source}{w.year ? ` · ${w.year}` : ""}</span></li>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CREDIT_COST_DEEP_THINK, CREDIT_COST_STANDARD, CREDIT_PACKS, FREE_DAILY_QUESTIONS, PLANS, SINGLE_ANSWER } from "@/lib/credits";
 import { getAccountId } from "../account";
+import { KB_ENTRIES_LABEL } from "@/lib/content";
 import { useLanguage } from "../language";
 
 // Pricing page (paid-mode skeleton). Payment is not connected yet — buttons
@@ -75,7 +76,7 @@ export default function PricingPage() {
           <p className="mt-1 text-3xl font-bold text-[#22301f]">$0</p>
           <ul className="mb-4 mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#5a6650]">
             <li>{zh ? `每天 ${free.dailyFree} 次预览答案（要点+方案框架+来源）` : `${free.dailyFree} preview answer per day (key points, outline & sources)`}</li>
-            <li>{zh ? "3,038 条知识库 + 来源引用" : "3,038-entry knowledge base with citations"}</li>
+            <li>{zh ? `${KB_ENTRIES_LABEL} 条知识库 + 来源引用` : `${KB_ENTRIES_LABEL}-entry knowledge base with citations`}</li>
             <li>{zh ? "智能搜索联网文献" : "Smart-search live literature"}</li>
             <li>{zh ? "全球语言切换" : "World-language switching"}</li>
           </ul>
@@ -96,15 +97,31 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <h2 className="mt-8 text-xl font-bold text-[#22301f]">{zh ? "积分包" : "Credit packs"} <span className="text-xs font-semibold text-[#b5533c]">{zh ? "示例定价 · 支付即将开通" : "example pricing · payments coming soon"}</span></h2>
-      <section className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {CREDIT_PACKS.map((p) => (
+      <h2 className="mt-8 text-xl font-bold text-[#22301f]">{zh ? "积分包" : "Credit packs"} <span className="text-xs font-semibold text-[#b5533c]">{zh ? "支付即将开通 · 现在不收钱" : "payments coming soon · nothing charged yet"}</span></h2>
+      <section className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:grid-cols-2">
+        {CREDIT_PACKS.filter((p) => p.credits <= 10).map((p) => (
           <div key={p.id} className={card}>
             <p className="text-2xl font-bold text-[#22301f]">{p.credits} {zh ? "积分" : "credits"}</p>
             <p className="mb-4 mt-1 text-sm text-[#5a6650]">${p.priceUsd} · ${(p.priceUsd / p.credits).toFixed(2)}/{zh ? "积分" : "credit"}</p>
             <button disabled className={soonBtn}>{zh ? "支付即将开通" : "Coming soon"}</button>
           </div>
         ))}
+      </section>
+
+      <section className={`${card} mt-8`}>
+        <h2 className="text-lg font-bold text-[#22301f]">{zh ? "预览与完整答案有什么区别？" : "Preview vs full answer"}</h2>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#5a6650]">
+          <li>{zh ? "免费预览：要点、方案框架与来源，每天 1 次。" : "Free preview: key points, outline and sources, once a day."}</li>
+          <li>{zh ? "完整答案：详细科普展开、来源与证据标签、注意事项。" : "Full answer: detailed educational expansion, sources with evidence labels, and cautions."}</li>
+          <li>{zh ? "安全与急症提示永远免费，不会因未付费被隐藏。" : "Safety and emergency guidance is always free and never hidden behind payment."}</li>
+          <li>{zh ? "当前为演示模式：不扣费、不扣积分。支付开通前不会收费。" : "Demo mode now: no charges and no credit deduction. Nothing is charged before payments launch."}</li>
+        </ul>
+        <h2 className="mt-6 text-lg font-bold text-[#22301f]">{zh ? "常见问题" : "FAQ"}</h2>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#5a6650]">
+          <li>{zh ? "有月卡或自动续费吗？没有，按次付费。" : "Monthly plan or auto-renewal? No — pay per use only."}</li>
+          <li>{zh ? "付费能买到诊断或疗效保证吗？不能，只购买完整科普答案。" : "Does payment buy diagnosis or guaranteed efficacy? No — only full educational answers."}</li>
+          <li>{zh ? "退款规则见" : "See the "}<Link href="/refund" className="font-semibold text-[#b5533c] underline">{zh ? "退款政策" : "Refund Policy"}</Link>{zh ? "。" : "."}</li>
+        </ul>
       </section>
 
       <section className={`${card} mt-8`}>

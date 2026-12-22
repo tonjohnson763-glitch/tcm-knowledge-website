@@ -1,3 +1,6 @@
+export const KB_ENTRIES = 3038;
+export const KB_ENTRIES_LABEL = KB_ENTRIES.toLocaleString("en-US");
+
 export type Article = { title: string; summary: string; body: string[]; source?: string };
 export type Category = { slug: string; name: string; nameZh: string; intro: string; articles: Article[] };
 

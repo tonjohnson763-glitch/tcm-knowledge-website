@@ -7,8 +7,8 @@ import { useLanguage } from "./language";
 // English is the primary text; Chinese core copy follows the site language.
 // Support contact is Jordan's Gmail, as designated 2026-12-14.
 export const SUPPORT_EMAIL = "tonjohnson763@gmail.com";
-const UPDATED = "December 14, 2026";
-const UPDATED_ZH = "2026 年 12 月 14 日";
+const UPDATED = "December 22, 2026";
+const UPDATED_ZH = "2026 年 12 月 22 日";
 
 type Section = { headingEn: string; headingZh: string; bodyEn: string[]; bodyZh: string[] };
 
@@ -25,12 +25,14 @@ const POLICIES: Record<string, { titleEn: string; titleZh: string; introEn: stri
         bodyEn: [
           "Your questions: text you submit is sent to our AI model provider (DeepSeek) to generate an answer, and search terms may be sent to Europe PMC / PubMed to retrieve cited literature.",
           "Local data: your chat history, free-question count and credit balance are stored in your own browser (localStorage). Clearing your browser data removes them.",
-          "Payment data: payments are processed by Creem. We do not see or store your card details.",
+          "Payment data: when payments launch, they will be processed by Creem. We do not see or store your card details. Payments are not live yet and nothing is currently charged.",
+          "Credit ledger: an anonymous browser account id and credit balance/ledger are stored in Cloudflare D1 so credits and redemption codes work.",
         ],
         bodyZh: [
           "你的问题：提交的文字会发送给 AI 模型服务商（DeepSeek）生成回答，检索词可能发送给 Europe PMC / PubMed 获取引用文献。",
           "本地数据：聊天记录、免费提问次数和积分余额存在你自己的浏览器（localStorage）里，清除浏览器数据即删除。",
-          "支付数据：支付由 Creem 处理，我们看不到也不存储你的银行卡信息。",
+          "支付数据：支付开通后由 Creem 处理，我们看不到也不存储你的银行卡信息。支付尚未开通，目前不收费。",
+          "积分账本：匿名浏览器账号 id 与积分余额/账本存于 Cloudflare D1，用于积分与兑换码。",
         ],
       },
       {
@@ -70,8 +72,8 @@ const POLICIES: Record<string, { titleEn: string; titleZh: string; introEn: stri
       {
         headingEn: "2. Free and paid use",
         headingZh: "2. 免费与付费使用",
-        bodyEn: ["Each visitor gets 1 free preview answer per day. A full answer costs $3.99 per use, or 1 credit from a credit pack (5 credits $16.99; 10 credits $29.99). There is no subscription and no automatic renewal."],
-        bodyZh: ["每位访客每天可获 1 次免费预览答案。完整答案 $3.99/次，或用积分包中的 1 积分（5 积分 $16.99；10 积分 $29.99）。无订阅、无自动续费。"],
+        bodyEn: ["Each visitor gets 1 free preview answer per day. A full answer costs $3.99 per use, or 1 credit from a credit pack (5 credits $16.99; 10 credits $29.99); a deep-think full answer costs 3 credits. There is no monthly plan, no subscription and no automatic renewal. Safety and emergency guidance is always free and is never locked behind payment. Payments are not live yet; demo mode charges nothing."],
+        bodyZh: ["每位访客每天可获 1 次免费预览答案。完整答案 $3.99/次，或用积分包中的 1 积分（5 积分 $16.99；10 积分 $29.99）；深度思考完整答案 3 积分。无月卡、无订阅、无自动续费。安全与急症提示永远免费，不会被付费锁定。支付尚未开通，演示模式不收费。"],
       },
       {
         headingEn: "3. Credits",
@@ -151,7 +153,7 @@ export function PolicyPage({ slug }: { slug: keyof typeof POLICIES }) {
           <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-[#b5533c] hover:underline">{SUPPORT_EMAIL}</a>
         </p>
       </section>
-      <nav className="mt-8 flex flex-wrap gap-4 border-t border-[#d8cfb8] pt-4 text-xs font-semibold">
+      <nav className="mt-8 flex flex-wrap gap-2 border-t border-[#d8cfb8] pt-4 text-xs font-semibold [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center [&>a]:px-2">
         <Link href="/privacy" className="hover:underline">{zh ? "隐私政策" : "Privacy Policy"}</Link>
         <Link href="/terms" className="hover:underline">{zh ? "服务条款" : "Terms of Service"}</Link>
         <Link href="/refund" className="hover:underline">{zh ? "退款政策" : "Refund Policy"}</Link>
