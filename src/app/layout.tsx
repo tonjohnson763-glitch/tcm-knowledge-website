@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { LanguageProvider } from "./language";
 import { SiteFooter, SiteHeader } from "./shell";
+import { PageEffects } from "./effects";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tcm-knowledge-website.tonjohnson763.workers.dev"),
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "HerbMind", applicationCategory: "EducationalApplication", operatingSystem: "Web", description: "Personal AI agent for Traditional Chinese Medicine education, with cited sources. Not medical advice.", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }) }} />
+        <PageEffects />
         <LanguageProvider>
           <SiteHeader />
           <main className="mx-auto w-full max-w-[1100px] flex-1 px-4 py-4 sm:px-6 md:py-6 lg:px-8">{children}</main>

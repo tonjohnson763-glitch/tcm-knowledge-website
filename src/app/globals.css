@@ -14,4 +14,14 @@ img, video { max-width: 100%; height: auto; }
 input, textarea, select { font-size: 16px; }
 
 :focus-visible { outline: 3px solid #B75B45; outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+button, a { transition: transform .16s ease, opacity .16s ease, background-color .16s ease, box-shadow .16s ease, color .16s ease; -webkit-tap-highlight-color: transparent; }
+button:not(:disabled):hover, a:hover { transform: translateY(-1px); }
+button:not(:disabled):active, a:active { transform: translateY(0) scale(.97); }
+button:disabled { cursor: not-allowed; }
+.has-ripple { overflow: hidden; isolation: isolate; }
+.click-ripple { position: absolute; border-radius: 9999px; background: currentColor; opacity: .28; pointer-events: none; transform: scale(0); animation: ripple .6s ease-out forwards; z-index: 0; }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+.page-enter { animation: page-enter .35s ease both; }
+@keyframes page-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.nav-active { background: rgba(246,241,228,.16); box-shadow: inset 0 -3px 0 #E8A38F; border-radius: 9999px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
