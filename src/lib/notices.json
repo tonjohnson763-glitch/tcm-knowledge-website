@@ -2,6 +2,83 @@
   "note": "Homepage update notices. Patrol/maintenance: prepend new items {id, date, titleEn, titleZh, bodyEn, bodyZh}, keep latest ~6. Dismissal is stored per latest id in the visitor browser.",
   "notices": [
     {
+      "id": "2026-12-21-tcm-knowledge-regulation",
+      "date": "2026-12-21",
+      "titleZh": "国内动态：学习宣传贯彻《中医药传统知识保护条例》通知",
+      "titleEn": "China update: Notice on implementing the TCM Traditional Knowledge Protection Regulation",
+      "bodyZh": "国家中医药管理局综合司发布通知：《中医药传统知识保护条例》2026年11月9日公布，2027年1月1日起施行，要求做好学习宣传、配套制度与落地实施。来源：国家中医药管理局。",
+      "bodyEn": "China's National Administration of TCM issued a notice on the TCM Traditional Knowledge Protection Regulation, promulgated 9 Nov 2026 and effective 1 Jan 2027, covering publicity, supporting rules and implementation. Source: NATCM.",
+      "sourceUrl": "http://www.natcm.gov.cn/fajiansi/gongzuodongtai/2026-12-21/39417.html",
+      "sourceZh": "查看来源（国家中医药管理局）",
+      "sourceEn": "Source (NATCM)"
+    },
+    {
+      "id": "2026-12-18-smart-tcm-hospital",
+      "date": "2026-12-18",
+      "titleZh": "国内动态：智慧中医医院试点项目中期推进交流会在南京召开",
+      "titleEn": "China update: Smart TCM hospital pilot mid-term meeting held in Nanjing",
+      "bodyZh": "会议强调以提升中医临床诊疗能力、改善群众就医体验为导向推进智慧中医医院建设，筑牢数智底座、完善标准规范、抓好应用场景落地。来源：国家中医药管理局官网消息转载。",
+      "bodyEn": "The meeting called for advancing smart TCM hospitals to improve clinical capability and patient experience, strengthen digital foundations and standards, and deliver practical use cases. Source: NATCM report via Sohu Government.",
+      "sourceUrl": "https://www.sohu.com/a/1116513818_121107000",
+      "sourceZh": "查看来源（国家中医药局消息转载）",
+      "sourceEn": "Source (NATCM report)"
+    },
+    {
+      "id": "2026-12-18-baishi-qianxian-hunan",
+      "date": "2026-12-18",
+      "titleZh": "国内动态：“百市千县”中医药文化惠民活动在湖南铺开",
+      "titleEn": "China update: 'Hundred Cities, Thousand Counties' TCM culture campaign across Hunan",
+      "bodyZh": "2026年“百市千县”中医药文化惠民活动在湖南多地开展，结合节气、道地药材、非遗技艺与夜市体验，把中医药文化带进市井日常。来源：中国中医药网。",
+      "bodyEn": "The 2026 TCM culture public-benefit campaign ran across Hunan, combining seasonal wellness, local medicinal materials, intangible-heritage skills and night-market experiences. Source: China TCM News.",
+      "sourceUrl": "https://www.cntcm.com.cn/content/202612/18/c507395.html",
+      "sourceZh": "查看来源（中国中医药网）",
+      "sourceEn": "Source (China TCM News)"
+    },
+    {
+      "id": "2026-12-18-epimedium-iso",
+      "date": "2026-12-18",
+      "titleZh": "国内动态：淫羊藿ISO国际标准正式发布",
+      "titleEn": "China update: ISO international standard for epimedium published",
+      "bodyZh": "中国中药控股公告：附属同济堂制药牵头编制的ISO 20255:2026《中医药－淫羊藿》国际标准正式发布，填补全球淫羊藿药材国际质量标准空白。来源：中国中药控股公告。",
+      "bodyEn": "China Traditional Chinese Medicine Holdings announced ISO 20255:2026, Traditional Chinese Medicine — Epimedium, led by its Tongjitang subsidiary, has been published, filling a global quality-standard gap. Source: company announcement.",
+      "sourceUrl": "https://www.newtimespace.com/en/finance/1470914.html",
+      "sourceZh": "查看来源（中国中药控股公告）",
+      "sourceEn": "Source (company announcement)"
+    },
+    {
+      "id": "2026-12-18-china-cuba-tcm",
+      "date": "2026-12-18",
+      "titleZh": "国内动态：中古签署传统医药领域合作谅解备忘录",
+      "titleEn": "China update: China and Cuba sign traditional medicine cooperation MoU",
+      "bodyZh": "国家中医药管理局与古巴公共卫生部在哈瓦那签署传统医药领域合作谅解备忘录，将交流政策法规、实施“新时代神农尝百草”行动，支持教育培训、科研创新与产业合作。来源：健康早闻转载。",
+      "bodyEn": "China's NATCM and Cuba's Ministry of Public Health signed an MoU in Havana on traditional medicine cooperation, covering policy exchange, education, research, industry and medicinal plant resources. Source: health news report.",
+      "sourceUrl": "https://finance.sina.com.cn/wm/2026-12-21/doc-inkevtnz7777033.shtml",
+      "sourceZh": "查看来源（健康早闻）",
+      "sourceEn": "Source (health news)"
+    },
+    {
+      "id": "2026-12-18-marketed-tcm-strength-guidance",
+      "date": "2026-12-18",
+      "titleZh": "国内动态：《已上市中药变更规格研究技术指导原则》发布（2026年第64号）",
+      "titleEn": "China update: Guidance on changing strengths of marketed TCM products (No. 64 of 2026)",
+      "bodyZh": "国家药监局药审中心发布指导原则，自发布之日起施行：变更规格须基于临床需求、符合安全有效要求，新增或改变规格一般属重大变更。来源：药审中心指导原则专栏。",
+      "bodyEn": "China's CDE issued guidance effective on publication: strength changes must meet clinical need and safety/efficacy requirements; adding or replacing a strength is generally a major change. Source: CDE guidance column.",
+      "sourceUrl": "https://www.cde.org.cn/zdyz/index",
+      "sourceZh": "查看来源（药审中心）",
+      "sourceEn": "Source (CDE)"
+    },
+    {
+      "id": "2026-12-17-winter-wellness",
+      "date": "2026-12-17",
+      "titleZh": "国内动态：“冬季保健与食养药膳”专题发布会",
+      "titleEn": "China update: Winter wellness and medicinal-food press briefing",
+      "bodyZh": "国家中医药管理局12月17日召开专题发布会，介绍冬季保健与食养药膳知识，提醒防寒保暖、通风洗手，出现不适及时就医。来源：国家中医药管理局。",
+      "bodyEn": "NATCM held a 17 Dec briefing on winter wellness and medicinal food, advising warmth, ventilation and hand hygiene, and timely care if unwell. Source: NATCM.",
+      "sourceUrl": "http://www.natcm.gov.cn/bangongshi/gongzuodongtai/2026-12-17/39404.html",
+      "sourceZh": "查看来源（国家中医药管理局）",
+      "sourceEn": "Source (NATCM)"
+    },
+    {
       "id": "2026-12-14-policy-pages",
       "date": "2026-12-14",
       "titleEn": "Privacy, terms & refund pages live",
