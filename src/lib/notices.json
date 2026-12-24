@@ -2,6 +2,28 @@
   "note": "Homepage update notices. Patrol/maintenance: prepend new items {id, date, titleEn, titleZh, bodyEn, bodyZh}, keep latest ~6. Dismissal is stored per latest id in the visitor browser.",
   "notices": [
     {
+      "id": "2026-12-23-natcm-chinadaily-cooperation",
+      "date": "2026-12-23",
+      "titleZh": "国内动态：国家中医药管理局与中国日报社签署国际传播战略合作框架协议",
+      "titleEn": "China update: NATCM and China Daily sign strategic cooperation framework on international communication",
+      "bodyZh": "12月22日，中国日报社与国家中医药管理局在北京签署国际传播战略合作框架协议，双方将共创多语种传播精品内容、创新表达形式，提升中医药国际传播效能。来源：中国日报（12月23日报道）。",
+      "bodyEn": "On 22 Dec, China Daily and China's National Administration of TCM signed a strategic cooperation framework in Beijing to co-create multilingual content and improve the international communication of TCM. Source: China Daily, reported 23 Dec.",
+      "sourceUrl": "https://cn.chinadaily.com.cn/a/202612/23/WS6b2b2c40e4b0e14252fd2d6d.html",
+      "sourceZh": "查看来源（中国日报）",
+      "sourceEn": "Source (China Daily)"
+    },
+    {
+      "id": "2026-12-23-heilongjiang-hebei-tcm-15th-five-year",
+      "date": "2026-12-23",
+      "titleZh": "国内动态：黑龙江、河北中医药振兴发展“十五五”规划印发",
+      "titleEn": "China update: Heilongjiang and Hebei issue TCM revitalisation plans for the 15th Five-Year Plan period",
+      "bodyZh": "黑龙江省中医药管理局、省发展改革委联合印发《黑龙江省中医药振兴发展“十五五”规划》，部署11个方面32项重点任务（来源：中国中医药网12月23日报道）。河北省中医药管理局、省发展改革委于12月16日联合印发同名省级规划（据政策解读转述，暂未找到省级官方原文直链）。",
+      "bodyEn": "Heilongjiang's TCM administration and development-reform commission jointly issued the province's TCM revitalisation plan for the 15th Five-Year Plan period, with 32 key tasks across 11 areas (Source: China TCM News, 23 Dec). Hebei issued its counterpart provincial plan on 16 Dec, according to a policy-interpretation report; no official provincial full-text link was found yet.",
+      "sourceUrl": "https://www.cntcm.com.cn/content/202612/23/c507450.html",
+      "sourceZh": "查看来源（中国中医药网）",
+      "sourceEn": "Source (China TCM News)"
+    },
+    {
       "id": "2026-12-21-tcm-knowledge-regulation",
       "date": "2026-12-21",
       "titleZh": "国内动态：学习宣传贯彻《中医药传统知识保护条例》通知",
