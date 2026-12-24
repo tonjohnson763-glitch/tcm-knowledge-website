@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-14T10:22:34.114Z",
-  "pendingCount": 0,
+  "checkedAt": "2026-12-24T03:03:36.294Z",
+  "pendingCount": 2,
   "domesticStatus": [
     {
       "name": "国家中医药管理局",
       "url": "https://www.natcm.gov.cn",
       "reachable": false,
       "status": 0,
-      "error": "This operation was aborted"
+      "error": "fetch failed"
     },
     {
       "name": "中国中医药网",
@@ -18,9 +18,8 @@
     {
       "name": "国家药品监督管理局",
       "url": "https://www.nmpa.gov.cn",
-      "reachable": false,
-      "status": 0,
-      "error": "This operation was aborted"
+      "reachable": true,
+      "status": 412
     },
     {
       "name": "中药材天地网",
@@ -30,6 +29,28 @@
       "error": "fetch failed"
     }
   ],
-  "items": [],
+  "items": [
+    {
+      "repo": "Elwyn921/Acu361",
+      "license": "CC-BY-SA-4.0",
+      "type": "upstream-change",
+      "previousSha": "f5cd195b03e65f3fb99c383fae91040ee964830c",
+      "sha": "888f136801c00b2fdc999247a8095e2c587a00d8",
+      "date": "2026-12-22T16:43:24Z",
+      "message": "Website: English edition with a page for every acupoint and meridian",
+      "url": "https://github.com/Elwyn921/Acu361/commit/888f136801c00b2fdc999247a8095e2c587a00d8",
+      "note": "Upstream changed since last check. Review diff, re-extract entries, verify license unchanged, then merge manually."
+    },
+    {
+      "repo": "wikisource:本草綱目",
+      "license": "Public domain / CC BY-SA",
+      "type": "upstream-change",
+      "previousSha": "2687691",
+      "sha": "14228080",
+      "date": "2026-12-19T19:06:38Z",
+      "url": "https://zh.wikisource.org/wiki/%E6%9C%AC%E8%8D%89%E7%B6%B1%E7%9B%AE",
+      "note": "Wikisource transcription changed. Review diff, re-extract entries, strip dosages, then merge manually."
+    }
+  ],
   "note": "Pending human review. Nothing here is live. Review docs/pending-updates.md, then merge approved entries into src/lib/knowledge.json manually."
 }

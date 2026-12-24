@@ -1,13 +1,20 @@
 # Pending knowledge updates (auto-generated, daily check)
 
-Checked: 2026-12-14T10:22:34.114Z
+Checked: 2026-12-24T03:03:36.294Z
 
-No upstream changes since last check.
+- **Elwyn921/Acu361** (CC-BY-SA-4.0) — upstream-change
+  - Latest: 888f136801c0 2026-12-22T16:43:24Z Website: English edition with a page for every acupoint and meridian
+  - https://github.com/Elwyn921/Acu361/commit/888f136801c00b2fdc999247a8095e2c587a00d8
+  - Upstream changed since last check. Review diff, re-extract entries, verify license unchanged, then merge manually.
+- **wikisource:本草綱目** (Public domain / CC BY-SA) — upstream-change
+  - Latest: 14228080 2026-12-19T19:06:38Z 
+  - https://zh.wikisource.org/wiki/%E6%9C%AC%E8%8D%89%E7%B6%B1%E7%9B%AE
+  - Wikisource transcription changed. Review diff, re-extract entries, strip dosages, then merge manually.
 
 ## Domestic TCM reference sites (reachability only, content never copied)
-- 国家中医药管理局 https://www.natcm.gov.cn — unreachable: This operation was aborted
+- 国家中医药管理局 https://www.natcm.gov.cn — unreachable: fetch failed
 - 中国中医药网 https://www.cntcm.com.cn — reachable (HTTP 200)
-- 国家药品监督管理局 https://www.nmpa.gov.cn — unreachable: This operation was aborted
+- 国家药品监督管理局 https://www.nmpa.gov.cn — reachable (HTTP 412)
 - 中药材天地网 https://www.zyctd.com — unreachable: fetch failed
 
 ## Review checklist (human)
