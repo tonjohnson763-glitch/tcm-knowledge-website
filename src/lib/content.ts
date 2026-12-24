@@ -1,4 +1,4 @@
-export const KB_ENTRIES = 3038;
+export const KB_ENTRIES = 3043;
 export const KB_ENTRIES_LABEL = KB_ENTRIES.toLocaleString("en-US");
 
 export type Article = { title: string; summary: string; body: string[]; source?: string };
